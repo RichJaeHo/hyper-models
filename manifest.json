@@ -1,0 +1,306 @@
+{
+ "version": 1,
+ "base_url": "https://github.com/RichJaeHo/hyper-models/raw/main/models/",
+ "common": [
+  {
+   "file": "hd_yunet.onnx",
+   "size": 232589,
+   "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "name": "얼굴 찾기 YuNet",
+   "license": "MIT",
+   "source": "https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet"
+  }
+ ],
+ "styles": [
+  {
+   "id": "anime",
+   "name": "애니 캐릭터",
+   "family": "dct",
+   "files": [
+    {
+     "file": "hd_dct_anime_bg.onnx",
+     "size": 3992777,
+     "sha256": "45b160cf181f7387a74be0a76db2260de34e4b80e3b449a7e1776571e219edc4"
+    },
+    {
+     "file": "hd_dct_anime_h.onnx",
+     "size": 3121872,
+     "sha256": "d86f85ddc95cc296161eb6cc36421a4b21d97ba57ff3461c86e29864a4bcf8a7"
+    }
+   ],
+   "size": 7114649,
+   "min_ram_mb": 0,
+   "license": "Apache-2.0",
+   "source": "https://github.com/menyifang/DCT-Net",
+   "model": "DCT-Net (menyifang/DCT-Net)"
+  },
+  {
+   "id": "3d",
+   "name": "3D 캐릭터",
+   "family": "dct",
+   "files": [
+    {
+     "file": "hd_dct_3d_bg.onnx",
+     "size": 3992777,
+     "sha256": "9e87a629635151155ea8a5fa5a4aaca4c41cac225562477f33ef8a9ed24fbfdb"
+    },
+    {
+     "file": "hd_dct_3d_h.onnx",
+     "size": 3121872,
+     "sha256": "ea3a43ae2573dad8689a136864f731cecc8e42c763ba5afd1691a069d4fd18f8"
+    }
+   ],
+   "size": 7114649,
+   "min_ram_mb": 0,
+   "license": "Apache-2.0",
+   "source": "https://github.com/menyifang/DCT-Net",
+   "model": "DCT-Net (menyifang/DCT-Net)"
+  },
+  {
+   "id": "handdrawn",
+   "name": "손그림",
+   "family": "dct",
+   "files": [
+    {
+     "file": "hd_dct_handdrawn_bg.onnx",
+     "size": 3992777,
+     "sha256": "ed7e0000eb186d8f4c0a876fe04c71a1ee160826cc527b977a0c8272ffa22e19"
+    },
+    {
+     "file": "hd_dct_handdrawn_h.onnx",
+     "size": 3121872,
+     "sha256": "678f5a0f64daa6e8e8a625ade31da84a97dc7c744e649f900d6d57b3bcc01d76"
+    }
+   ],
+   "size": 7114649,
+   "min_ram_mb": 0,
+   "license": "Apache-2.0",
+   "source": "https://github.com/menyifang/DCT-Net",
+   "model": "DCT-Net (menyifang/DCT-Net)"
+  },
+  {
+   "id": "design",
+   "name": "동화 일러스트",
+   "family": "dct",
+   "files": [
+    {
+     "file": "hd_dct_design_bg.onnx",
+     "size": 3992777,
+     "sha256": "c55b3f18690aa7e0f62100ce5c360be7dda4cb5ad5220b3635fc8135bb431904"
+    },
+    {
+     "file": "hd_dct_design_h.onnx",
+     "size": 3121872,
+     "sha256": "f8c599d871703adf9b84b12e5cc4e7bc6431a19add5fecb8382e335e979cb7d9"
+    }
+   ],
+   "size": 7114649,
+   "min_ram_mb": 0,
+   "license": "Apache-2.0",
+   "source": "https://github.com/menyifang/DCT-Net",
+   "model": "DCT-Net (menyifang/DCT-Net)"
+  },
+  {
+   "id": "illustration",
+   "name": "일러스트",
+   "family": "dct",
+   "files": [
+    {
+     "file": "hd_dct_illustration_bg.onnx",
+     "size": 3992777,
+     "sha256": "a10865dff929bbd24e091a8fe8d502326546a7af0c6037c709c86ad984f714e4"
+    },
+    {
+     "file": "hd_dct_illustration_h.onnx",
+     "size": 3121872,
+     "sha256": "b4c4f279675b73595f14bf33e37a22530e0f6389d6205ef09e5c923eb8103049"
+    }
+   ],
+   "size": 7114649,
+   "min_ram_mb": 0,
+   "license": "Apache-2.0",
+   "source": "https://github.com/menyifang/DCT-Net",
+   "model": "DCT-Net (menyifang/DCT-Net)"
+  },
+  {
+   "id": "artstyle",
+   "name": "펜 일러스트",
+   "family": "dct",
+   "files": [
+    {
+     "file": "hd_dct_artstyle_bg.onnx",
+     "size": 3992777,
+     "sha256": "3a7381dec91c4c16d8805c35f2a510354571dcbb7d6a120c4ccac011ae5f9892"
+    },
+    {
+     "file": "hd_dct_artstyle_h.onnx",
+     "size": 3121872,
+     "sha256": "4cf7815ce676e454f149cb5342507d1c41ca12cd3353debdbd910da69fe5de0c"
+    }
+   ],
+   "size": 7114649,
+   "min_ram_mb": 0,
+   "license": "Apache-2.0",
+   "source": "https://github.com/menyifang/DCT-Net",
+   "model": "DCT-Net (menyifang/DCT-Net)"
+  },
+  {
+   "id": "sketch",
+   "name": "스케치",
+   "family": "dct",
+   "files": [
+    {
+     "file": "hd_dct_sketch_bg.onnx",
+     "size": 3992777,
+     "sha256": "30af9ad4e1d10f90c94578093a765d3b8d6726e4955eaf6da5231aaa166a387e"
+    },
+    {
+     "file": "hd_dct_sketch_h.onnx",
+     "size": 3121872,
+     "sha256": "48c156d08adaddb8dea0654083dfa7f42828ac0393256ec63eff090fc3674797"
+    }
+   ],
+   "size": 7114649,
+   "min_ram_mb": 0,
+   "license": "Apache-2.0",
+   "source": "https://github.com/menyifang/DCT-Net",
+   "model": "DCT-Net (menyifang/DCT-Net)"
+  },
+  {
+   "id": "facepaint",
+   "name": "소프트 페인팅",
+   "family": "animegan2",
+   "files": [
+    {
+     "file": "hd_facepaint.onnx",
+     "size": 4329476,
+     "sha256": "df2098905538dd449f96a648ad3023a4893c5efe02b0a62112330cc950c2fde6"
+    }
+   ],
+   "size": 4329476,
+   "min_ram_mb": 0,
+   "license": "MIT",
+   "source": "https://github.com/bryandlee/animegan2-pytorch",
+   "model": "AnimeGANv2 (bryandlee/animegan2-pytorch)"
+  },
+  {
+   "id": "facepaint_v1",
+   "name": "또렷한 페인팅",
+   "family": "animegan2",
+   "files": [
+    {
+     "file": "hd_facepaint_v1.onnx",
+     "size": 4329476,
+     "sha256": "c961039c0fee20cb7413f50fbcf2822fb6fb192875958f2820ed7a0d1c6d0685"
+    }
+   ],
+   "size": 4329476,
+   "min_ram_mb": 0,
+   "license": "MIT",
+   "source": "https://github.com/bryandlee/animegan2-pytorch",
+   "model": "AnimeGANv2 (bryandlee/animegan2-pytorch)"
+  },
+  {
+   "id": "celeba",
+   "name": "웹툰 페인팅",
+   "family": "animegan2",
+   "files": [
+    {
+     "file": "hd_celeba.onnx",
+     "size": 4329476,
+     "sha256": "e82a3d9b971e5b796756ec1c5a4bc51bfcfd2c5edcbdb71b25f2c40ce038dce3"
+    }
+   ],
+   "size": 4329476,
+   "min_ram_mb": 0,
+   "license": "MIT",
+   "source": "https://github.com/bryandlee/animegan2-pytorch",
+   "model": "AnimeGANv2 (bryandlee/animegan2-pytorch)"
+  },
+  {
+   "id": "candy",
+   "name": "팝아트",
+   "family": "fns",
+   "files": [
+    {
+     "file": "hd_fns_candy.onnx",
+     "size": 3378552,
+     "sha256": "390ac38a19e9b843fe0e87664efb60f141fb331e9d47d3b6c34cee4d31c3e7ba"
+    }
+   ],
+   "size": 3378552,
+   "min_ram_mb": 0,
+   "license": "BSD-3-Clause",
+   "source": "https://github.com/onnx/models/tree/main/validated/vision/style_transfer/fast_neural_style",
+   "model": "fast-neural-style (onnx/models, pytorch/examples)"
+  },
+  {
+   "id": "mosaic",
+   "name": "스테인드글라스",
+   "family": "fns",
+   "files": [
+    {
+     "file": "hd_fns_mosaic.onnx",
+     "size": 3378552,
+     "sha256": "c4015182db9703ceac67d60461f490ee5a0db23532bbc7a868ca5d7e2e0f94b5"
+    }
+   ],
+   "size": 3378552,
+   "min_ram_mb": 0,
+   "license": "BSD-3-Clause",
+   "source": "https://github.com/onnx/models/tree/main/validated/vision/style_transfer/fast_neural_style",
+   "model": "fast-neural-style (onnx/models, pytorch/examples)"
+  },
+  {
+   "id": "udnie",
+   "name": "추상화",
+   "family": "fns",
+   "files": [
+    {
+     "file": "hd_fns_udnie.onnx",
+     "size": 3378552,
+     "sha256": "a223983627d60dcaa2dbd05665319a8a2bfae7faa380b3c1e327d8f36a0c93ae"
+    }
+   ],
+   "size": 3378552,
+   "min_ram_mb": 0,
+   "license": "BSD-3-Clause",
+   "source": "https://github.com/onnx/models/tree/main/validated/vision/style_transfer/fast_neural_style",
+   "model": "fast-neural-style (onnx/models, pytorch/examples)"
+  },
+  {
+   "id": "pointilism",
+   "name": "점묘화",
+   "family": "fns",
+   "files": [
+    {
+     "file": "hd_fns_pointilism.onnx",
+     "size": 3378552,
+     "sha256": "df6772d5353c97024f6c7aed33feb0dfddcd3c68843770d26061da3ec0bbedb0"
+    }
+   ],
+   "size": 3378552,
+   "min_ram_mb": 0,
+   "license": "BSD-3-Clause",
+   "source": "https://github.com/onnx/models/tree/main/validated/vision/style_transfer/fast_neural_style",
+   "model": "fast-neural-style (onnx/models, pytorch/examples)"
+  },
+  {
+   "id": "rain",
+   "name": "레인 프린세스",
+   "family": "fns",
+   "files": [
+    {
+     "file": "hd_fns_rain.onnx",
+     "size": 3378552,
+     "sha256": "aaf585fd2e8a0b8101cf6befa0ba7dde3ae5eaa371798dfcaeab62a78980acb6"
+    }
+   ],
+   "size": 3378552,
+   "min_ram_mb": 0,
+   "license": "BSD-3-Clause",
+   "source": "https://github.com/onnx/models/tree/main/validated/vision/style_transfer/fast_neural_style",
+   "model": "fast-neural-style (onnx/models, pytorch/examples)"
+  }
+ ]
+}
