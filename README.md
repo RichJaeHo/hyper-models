@@ -34,8 +34,23 @@
 - **fast-neural-style (onnx/models, pytorch/examples)** (BSD-3-Clause) — https://github.com/onnx/models/tree/main/validated/vision/style_transfer/fast_neural_style
   - 입력 크기 자유로 고침, 가중치 fp16 저장. 입력·출력 [1,3,H,W] RGB 0~255
 
-## 예정
-- 생성형(DreamShaper 8 + LCM-LoRA, int8) 고급 팩 — 파일이 커서(약 0.9GB) 나눠 올릴 예정. CreativeML OpenRAIL-M(사용 제한 조항 있음).
+## 생성형 팩 (pack = `gen`, 램 8GB 이상)
+| id | 이름 | 화풍 임베딩 |
+|---|---|---|
+| `gen_webtoon` | 웹툰 | `hd_gen_webtoon.bin` |
+| `gen_semireal` | 반실사 화보 | `hd_gen_semireal.bin` |
+| `gen_anime` | 애니 | `hd_gen_anime.bin` |
+| `gen_watercolor` | 수채화 | `hd_gen_watercolor.bin` |
+| `gen_oil` | 유화 | `hd_gen_oil.bin` |
+| `gen_3d` | 3D 캐릭터 | `hd_gen_3d.bin` |
+
+공통(팩 하나로 받음, 합계 약 886MB):
+- `hd_gen_unet.onnx` (863MB) — DreamShaper 8 + LCM-LoRA 합친 UNet, ONNX int8 동적 양자화. GitHub 파일 한도(100MB) 때문에 `hd_gen_unet.onnx.part00`~`part09`(95MB씩)로 나눔 → 앱이 받아 이어 붙이고 전체 SHA-256 확인. 입력 sample [1,4,h,w], timestep [1], encoder_hidden_states [1,77,768].
+- `hd_gen_taesd_enc.onnx` / `hd_gen_taesd_dec.onnx` — TAESD(madebyollin/taesd, MIT) 인코더·디코더. 이미지 [-1,1] ↔ 잠재(배율 1.0).
+- `hd_nsfw.onnx` — 노출 판정 opennsfw2(bhky/opennsfw2, MIT · Yahoo open_nsfw 가중치 BSD-2). 입력 NHWC [1,224,224,3] BGR − [104,117,123], 출력 [안전, 노출]. 앱은 0.7 넘으면 그림을 버림.
+- `hd_gen_*.bin` — CLIP 텍스트 임베딩 [1,77,768] float32. 화풍 문구 끝에 ", fully clothed, modest outfit, same clothes as the photo". `hd_gen_neg.bin` = 금지어(노출) 임베딩(CFG 시험용, 앱은 아직 안 씀).
+- 계산: LCM 4스텝(guidance 1), 강도 0.25~0.8(앱 슬라이더). 만든 방법: hyper-app `tools/imggen/gen_export.py`(러너 워크플로 gen-export).
+- 라이선스: DreamShaper 8 / SD1.5 = CreativeML OpenRAIL-M(사용 제한 조항 — 앱 안에 고지 필요), LCM-LoRA = OpenRAIL++.
 
 ## 주의
 - 각 모델의 라이선스는 원 저장소를 따른다. DCT-Net 가중치는 공식 배포(ModelScope)가 아닌 공개 변환본(ZTMIDGO/Anime)에서 변환했다 — 출시 전 공식 파일로 교체·확인 예정.

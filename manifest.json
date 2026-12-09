@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "base_url": "https://github.com/RichJaeHo/hyper-models/raw/main/models/",
  "common": [
   {
@@ -301,6 +301,546 @@
    "license": "BSD-3-Clause",
    "source": "https://github.com/onnx/models/tree/main/validated/vision/style_transfer/fast_neural_style",
    "model": "fast-neural-style (onnx/models, pytorch/examples)"
+  },
+  {
+   "id": "gen_webtoon",
+   "name": "웹툰",
+   "family": "gen",
+   "pack": "gen",
+   "files": [
+    {
+     "file": "hd_gen_unet.onnx",
+     "size": 863463236,
+     "sha256": "edfe33a84e7ed1cbbb12ac0106c3f16410e7f2c781d328350ae7cf02e86301b2",
+     "parts": [
+      {
+       "file": "hd_gen_unet.onnx.part00",
+       "size": 95000000,
+       "sha256": "bfb7eb3958515777e9c09a6d4695751d2979e148420a11d46f0af39140b5a72c"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part01",
+       "size": 95000000,
+       "sha256": "b4e1aede8c656438f6ad8fa8e2d6d42b5be075ce2bf9443c85f502365d7ec3f2"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part02",
+       "size": 95000000,
+       "sha256": "c35b5a00181295836f545039e45c6b0e33d334576dce5a6827a18cc2cb3f5e61"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part03",
+       "size": 95000000,
+       "sha256": "f03ef07d23b7027096935ff6767df50394ad570ce2ca74d6ffd15ea7637723fa"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part04",
+       "size": 95000000,
+       "sha256": "72d04192187b358b60d89ffffefe00099250339a32e0784d7b9afaf6f64cc772"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part05",
+       "size": 95000000,
+       "sha256": "dd37d97bab3af9a9f199ef0afd59c05321b91f3cd323d39de22822eb8aeffefd"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part06",
+       "size": 95000000,
+       "sha256": "d7a6be941439e60b1a0892aea700240707492ba380a17f4c725828bd09e6bc65"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part07",
+       "size": 95000000,
+       "sha256": "367cc3a1d2702a167b11fcbf37aa45ee09117a74811ffcadbb5087c378459a87"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part08",
+       "size": 95000000,
+       "sha256": "9f11c406c7bb0b8275549a6a16c664d181136f0202f299515d7d19a3f123243c"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part09",
+       "size": 8463236,
+       "sha256": "b61d0900c3d51b94b224cd17c49f95cde05a5840bfd21c3af18ba53c0b04b579"
+      }
+     ]
+    },
+    {
+     "file": "hd_gen_taesd_enc.onnx",
+     "size": 4910603,
+     "sha256": "19110d93d77b6e5fa5a57cac6d35e468765254e77fe02d6065b19ed0e5494d56"
+    },
+    {
+     "file": "hd_gen_taesd_dec.onnx",
+     "size": 4912510,
+     "sha256": "a63b4d2dd146254f9cddb2744f5d8487f8f36f9cf285078df6d2149449f1fc66"
+    },
+    {
+     "file": "hd_nsfw.onnx",
+     "size": 12000399,
+     "sha256": "efb30dc80682b0933f3e903b2c3f598f05a2792694560556cd907ca9b67d79fa"
+    },
+    {
+     "file": "hd_gen_webtoon.bin",
+     "size": 236544,
+     "sha256": "c84ee70efd9ebc58b7fac264bb03350041a1d9499767187ea4e2d2ac0651f1d7"
+    }
+   ],
+   "size": 885523292,
+   "min_ram_mb": 7500,
+   "license": "CreativeML OpenRAIL-M (모델) · MIT (노출 판정 opennsfw2) · MIT (TAESD)",
+   "source": "https://huggingface.co/Lykon/dreamshaper-8 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2",
+   "model": "DreamShaper 8 + LCM-LoRA (int8)"
+  },
+  {
+   "id": "gen_semireal",
+   "name": "반실사 화보",
+   "family": "gen",
+   "pack": "gen",
+   "files": [
+    {
+     "file": "hd_gen_unet.onnx",
+     "size": 863463236,
+     "sha256": "edfe33a84e7ed1cbbb12ac0106c3f16410e7f2c781d328350ae7cf02e86301b2",
+     "parts": [
+      {
+       "file": "hd_gen_unet.onnx.part00",
+       "size": 95000000,
+       "sha256": "bfb7eb3958515777e9c09a6d4695751d2979e148420a11d46f0af39140b5a72c"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part01",
+       "size": 95000000,
+       "sha256": "b4e1aede8c656438f6ad8fa8e2d6d42b5be075ce2bf9443c85f502365d7ec3f2"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part02",
+       "size": 95000000,
+       "sha256": "c35b5a00181295836f545039e45c6b0e33d334576dce5a6827a18cc2cb3f5e61"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part03",
+       "size": 95000000,
+       "sha256": "f03ef07d23b7027096935ff6767df50394ad570ce2ca74d6ffd15ea7637723fa"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part04",
+       "size": 95000000,
+       "sha256": "72d04192187b358b60d89ffffefe00099250339a32e0784d7b9afaf6f64cc772"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part05",
+       "size": 95000000,
+       "sha256": "dd37d97bab3af9a9f199ef0afd59c05321b91f3cd323d39de22822eb8aeffefd"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part06",
+       "size": 95000000,
+       "sha256": "d7a6be941439e60b1a0892aea700240707492ba380a17f4c725828bd09e6bc65"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part07",
+       "size": 95000000,
+       "sha256": "367cc3a1d2702a167b11fcbf37aa45ee09117a74811ffcadbb5087c378459a87"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part08",
+       "size": 95000000,
+       "sha256": "9f11c406c7bb0b8275549a6a16c664d181136f0202f299515d7d19a3f123243c"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part09",
+       "size": 8463236,
+       "sha256": "b61d0900c3d51b94b224cd17c49f95cde05a5840bfd21c3af18ba53c0b04b579"
+      }
+     ]
+    },
+    {
+     "file": "hd_gen_taesd_enc.onnx",
+     "size": 4910603,
+     "sha256": "19110d93d77b6e5fa5a57cac6d35e468765254e77fe02d6065b19ed0e5494d56"
+    },
+    {
+     "file": "hd_gen_taesd_dec.onnx",
+     "size": 4912510,
+     "sha256": "a63b4d2dd146254f9cddb2744f5d8487f8f36f9cf285078df6d2149449f1fc66"
+    },
+    {
+     "file": "hd_nsfw.onnx",
+     "size": 12000399,
+     "sha256": "efb30dc80682b0933f3e903b2c3f598f05a2792694560556cd907ca9b67d79fa"
+    },
+    {
+     "file": "hd_gen_semireal.bin",
+     "size": 236544,
+     "sha256": "2ee672e32d3e26c63fceeab28bb4a8b49fb0d4533bac93c5fc200c6974de03b5"
+    }
+   ],
+   "size": 885523292,
+   "min_ram_mb": 7500,
+   "license": "CreativeML OpenRAIL-M (모델) · MIT (노출 판정 opennsfw2) · MIT (TAESD)",
+   "source": "https://huggingface.co/Lykon/dreamshaper-8 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2",
+   "model": "DreamShaper 8 + LCM-LoRA (int8)"
+  },
+  {
+   "id": "gen_anime",
+   "name": "애니",
+   "family": "gen",
+   "pack": "gen",
+   "files": [
+    {
+     "file": "hd_gen_unet.onnx",
+     "size": 863463236,
+     "sha256": "edfe33a84e7ed1cbbb12ac0106c3f16410e7f2c781d328350ae7cf02e86301b2",
+     "parts": [
+      {
+       "file": "hd_gen_unet.onnx.part00",
+       "size": 95000000,
+       "sha256": "bfb7eb3958515777e9c09a6d4695751d2979e148420a11d46f0af39140b5a72c"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part01",
+       "size": 95000000,
+       "sha256": "b4e1aede8c656438f6ad8fa8e2d6d42b5be075ce2bf9443c85f502365d7ec3f2"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part02",
+       "size": 95000000,
+       "sha256": "c35b5a00181295836f545039e45c6b0e33d334576dce5a6827a18cc2cb3f5e61"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part03",
+       "size": 95000000,
+       "sha256": "f03ef07d23b7027096935ff6767df50394ad570ce2ca74d6ffd15ea7637723fa"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part04",
+       "size": 95000000,
+       "sha256": "72d04192187b358b60d89ffffefe00099250339a32e0784d7b9afaf6f64cc772"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part05",
+       "size": 95000000,
+       "sha256": "dd37d97bab3af9a9f199ef0afd59c05321b91f3cd323d39de22822eb8aeffefd"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part06",
+       "size": 95000000,
+       "sha256": "d7a6be941439e60b1a0892aea700240707492ba380a17f4c725828bd09e6bc65"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part07",
+       "size": 95000000,
+       "sha256": "367cc3a1d2702a167b11fcbf37aa45ee09117a74811ffcadbb5087c378459a87"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part08",
+       "size": 95000000,
+       "sha256": "9f11c406c7bb0b8275549a6a16c664d181136f0202f299515d7d19a3f123243c"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part09",
+       "size": 8463236,
+       "sha256": "b61d0900c3d51b94b224cd17c49f95cde05a5840bfd21c3af18ba53c0b04b579"
+      }
+     ]
+    },
+    {
+     "file": "hd_gen_taesd_enc.onnx",
+     "size": 4910603,
+     "sha256": "19110d93d77b6e5fa5a57cac6d35e468765254e77fe02d6065b19ed0e5494d56"
+    },
+    {
+     "file": "hd_gen_taesd_dec.onnx",
+     "size": 4912510,
+     "sha256": "a63b4d2dd146254f9cddb2744f5d8487f8f36f9cf285078df6d2149449f1fc66"
+    },
+    {
+     "file": "hd_nsfw.onnx",
+     "size": 12000399,
+     "sha256": "efb30dc80682b0933f3e903b2c3f598f05a2792694560556cd907ca9b67d79fa"
+    },
+    {
+     "file": "hd_gen_anime.bin",
+     "size": 236544,
+     "sha256": "fb7b7719df85fea375efe6c8de6fb1b9bbe930a7650dfc33497d61ffc4970dc3"
+    }
+   ],
+   "size": 885523292,
+   "min_ram_mb": 7500,
+   "license": "CreativeML OpenRAIL-M (모델) · MIT (노출 판정 opennsfw2) · MIT (TAESD)",
+   "source": "https://huggingface.co/Lykon/dreamshaper-8 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2",
+   "model": "DreamShaper 8 + LCM-LoRA (int8)"
+  },
+  {
+   "id": "gen_watercolor",
+   "name": "수채화",
+   "family": "gen",
+   "pack": "gen",
+   "files": [
+    {
+     "file": "hd_gen_unet.onnx",
+     "size": 863463236,
+     "sha256": "edfe33a84e7ed1cbbb12ac0106c3f16410e7f2c781d328350ae7cf02e86301b2",
+     "parts": [
+      {
+       "file": "hd_gen_unet.onnx.part00",
+       "size": 95000000,
+       "sha256": "bfb7eb3958515777e9c09a6d4695751d2979e148420a11d46f0af39140b5a72c"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part01",
+       "size": 95000000,
+       "sha256": "b4e1aede8c656438f6ad8fa8e2d6d42b5be075ce2bf9443c85f502365d7ec3f2"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part02",
+       "size": 95000000,
+       "sha256": "c35b5a00181295836f545039e45c6b0e33d334576dce5a6827a18cc2cb3f5e61"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part03",
+       "size": 95000000,
+       "sha256": "f03ef07d23b7027096935ff6767df50394ad570ce2ca74d6ffd15ea7637723fa"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part04",
+       "size": 95000000,
+       "sha256": "72d04192187b358b60d89ffffefe00099250339a32e0784d7b9afaf6f64cc772"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part05",
+       "size": 95000000,
+       "sha256": "dd37d97bab3af9a9f199ef0afd59c05321b91f3cd323d39de22822eb8aeffefd"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part06",
+       "size": 95000000,
+       "sha256": "d7a6be941439e60b1a0892aea700240707492ba380a17f4c725828bd09e6bc65"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part07",
+       "size": 95000000,
+       "sha256": "367cc3a1d2702a167b11fcbf37aa45ee09117a74811ffcadbb5087c378459a87"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part08",
+       "size": 95000000,
+       "sha256": "9f11c406c7bb0b8275549a6a16c664d181136f0202f299515d7d19a3f123243c"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part09",
+       "size": 8463236,
+       "sha256": "b61d0900c3d51b94b224cd17c49f95cde05a5840bfd21c3af18ba53c0b04b579"
+      }
+     ]
+    },
+    {
+     "file": "hd_gen_taesd_enc.onnx",
+     "size": 4910603,
+     "sha256": "19110d93d77b6e5fa5a57cac6d35e468765254e77fe02d6065b19ed0e5494d56"
+    },
+    {
+     "file": "hd_gen_taesd_dec.onnx",
+     "size": 4912510,
+     "sha256": "a63b4d2dd146254f9cddb2744f5d8487f8f36f9cf285078df6d2149449f1fc66"
+    },
+    {
+     "file": "hd_nsfw.onnx",
+     "size": 12000399,
+     "sha256": "efb30dc80682b0933f3e903b2c3f598f05a2792694560556cd907ca9b67d79fa"
+    },
+    {
+     "file": "hd_gen_watercolor.bin",
+     "size": 236544,
+     "sha256": "4198643df15c85aa18115630140e30803517da707a376b9da7ed56fd46a2bce8"
+    }
+   ],
+   "size": 885523292,
+   "min_ram_mb": 7500,
+   "license": "CreativeML OpenRAIL-M (모델) · MIT (노출 판정 opennsfw2) · MIT (TAESD)",
+   "source": "https://huggingface.co/Lykon/dreamshaper-8 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2",
+   "model": "DreamShaper 8 + LCM-LoRA (int8)"
+  },
+  {
+   "id": "gen_oil",
+   "name": "유화",
+   "family": "gen",
+   "pack": "gen",
+   "files": [
+    {
+     "file": "hd_gen_unet.onnx",
+     "size": 863463236,
+     "sha256": "edfe33a84e7ed1cbbb12ac0106c3f16410e7f2c781d328350ae7cf02e86301b2",
+     "parts": [
+      {
+       "file": "hd_gen_unet.onnx.part00",
+       "size": 95000000,
+       "sha256": "bfb7eb3958515777e9c09a6d4695751d2979e148420a11d46f0af39140b5a72c"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part01",
+       "size": 95000000,
+       "sha256": "b4e1aede8c656438f6ad8fa8e2d6d42b5be075ce2bf9443c85f502365d7ec3f2"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part02",
+       "size": 95000000,
+       "sha256": "c35b5a00181295836f545039e45c6b0e33d334576dce5a6827a18cc2cb3f5e61"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part03",
+       "size": 95000000,
+       "sha256": "f03ef07d23b7027096935ff6767df50394ad570ce2ca74d6ffd15ea7637723fa"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part04",
+       "size": 95000000,
+       "sha256": "72d04192187b358b60d89ffffefe00099250339a32e0784d7b9afaf6f64cc772"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part05",
+       "size": 95000000,
+       "sha256": "dd37d97bab3af9a9f199ef0afd59c05321b91f3cd323d39de22822eb8aeffefd"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part06",
+       "size": 95000000,
+       "sha256": "d7a6be941439e60b1a0892aea700240707492ba380a17f4c725828bd09e6bc65"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part07",
+       "size": 95000000,
+       "sha256": "367cc3a1d2702a167b11fcbf37aa45ee09117a74811ffcadbb5087c378459a87"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part08",
+       "size": 95000000,
+       "sha256": "9f11c406c7bb0b8275549a6a16c664d181136f0202f299515d7d19a3f123243c"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part09",
+       "size": 8463236,
+       "sha256": "b61d0900c3d51b94b224cd17c49f95cde05a5840bfd21c3af18ba53c0b04b579"
+      }
+     ]
+    },
+    {
+     "file": "hd_gen_taesd_enc.onnx",
+     "size": 4910603,
+     "sha256": "19110d93d77b6e5fa5a57cac6d35e468765254e77fe02d6065b19ed0e5494d56"
+    },
+    {
+     "file": "hd_gen_taesd_dec.onnx",
+     "size": 4912510,
+     "sha256": "a63b4d2dd146254f9cddb2744f5d8487f8f36f9cf285078df6d2149449f1fc66"
+    },
+    {
+     "file": "hd_nsfw.onnx",
+     "size": 12000399,
+     "sha256": "efb30dc80682b0933f3e903b2c3f598f05a2792694560556cd907ca9b67d79fa"
+    },
+    {
+     "file": "hd_gen_oil.bin",
+     "size": 236544,
+     "sha256": "3d990bb131091138ef83186134defe330b91b4993193cb35335b3c5bc6ddea0f"
+    }
+   ],
+   "size": 885523292,
+   "min_ram_mb": 7500,
+   "license": "CreativeML OpenRAIL-M (모델) · MIT (노출 판정 opennsfw2) · MIT (TAESD)",
+   "source": "https://huggingface.co/Lykon/dreamshaper-8 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2",
+   "model": "DreamShaper 8 + LCM-LoRA (int8)"
+  },
+  {
+   "id": "gen_3d",
+   "name": "3D 캐릭터",
+   "family": "gen",
+   "pack": "gen",
+   "files": [
+    {
+     "file": "hd_gen_unet.onnx",
+     "size": 863463236,
+     "sha256": "edfe33a84e7ed1cbbb12ac0106c3f16410e7f2c781d328350ae7cf02e86301b2",
+     "parts": [
+      {
+       "file": "hd_gen_unet.onnx.part00",
+       "size": 95000000,
+       "sha256": "bfb7eb3958515777e9c09a6d4695751d2979e148420a11d46f0af39140b5a72c"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part01",
+       "size": 95000000,
+       "sha256": "b4e1aede8c656438f6ad8fa8e2d6d42b5be075ce2bf9443c85f502365d7ec3f2"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part02",
+       "size": 95000000,
+       "sha256": "c35b5a00181295836f545039e45c6b0e33d334576dce5a6827a18cc2cb3f5e61"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part03",
+       "size": 95000000,
+       "sha256": "f03ef07d23b7027096935ff6767df50394ad570ce2ca74d6ffd15ea7637723fa"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part04",
+       "size": 95000000,
+       "sha256": "72d04192187b358b60d89ffffefe00099250339a32e0784d7b9afaf6f64cc772"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part05",
+       "size": 95000000,
+       "sha256": "dd37d97bab3af9a9f199ef0afd59c05321b91f3cd323d39de22822eb8aeffefd"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part06",
+       "size": 95000000,
+       "sha256": "d7a6be941439e60b1a0892aea700240707492ba380a17f4c725828bd09e6bc65"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part07",
+       "size": 95000000,
+       "sha256": "367cc3a1d2702a167b11fcbf37aa45ee09117a74811ffcadbb5087c378459a87"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part08",
+       "size": 95000000,
+       "sha256": "9f11c406c7bb0b8275549a6a16c664d181136f0202f299515d7d19a3f123243c"
+      },
+      {
+       "file": "hd_gen_unet.onnx.part09",
+       "size": 8463236,
+       "sha256": "b61d0900c3d51b94b224cd17c49f95cde05a5840bfd21c3af18ba53c0b04b579"
+      }
+     ]
+    },
+    {
+     "file": "hd_gen_taesd_enc.onnx",
+     "size": 4910603,
+     "sha256": "19110d93d77b6e5fa5a57cac6d35e468765254e77fe02d6065b19ed0e5494d56"
+    },
+    {
+     "file": "hd_gen_taesd_dec.onnx",
+     "size": 4912510,
+     "sha256": "a63b4d2dd146254f9cddb2744f5d8487f8f36f9cf285078df6d2149449f1fc66"
+    },
+    {
+     "file": "hd_nsfw.onnx",
+     "size": 12000399,
+     "sha256": "efb30dc80682b0933f3e903b2c3f598f05a2792694560556cd907ca9b67d79fa"
+    },
+    {
+     "file": "hd_gen_3d.bin",
+     "size": 236544,
+     "sha256": "a90a510232cf73beb18fcf6c4bcded6e8f9916c2e9cf4810438b6a8aed87456b"
+    }
+   ],
+   "size": 885523292,
+   "min_ram_mb": 7500,
+   "license": "CreativeML OpenRAIL-M (모델) · MIT (노출 판정 opennsfw2) · MIT (TAESD)",
+   "source": "https://huggingface.co/Lykon/dreamshaper-8 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2",
+   "model": "DreamShaper 8 + LCM-LoRA (int8)"
   }
  ]
 }
