@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "base_url": "https://github.com/RichJaeHo/hyper-models/raw/main/models/",
  "common": [
   {
@@ -309,61 +309,66 @@
    "pack": "gen",
    "files": [
     {
-     "file": "hd_gen_unet.onnx",
-     "size": 863463236,
-     "sha256": "edfe33a84e7ed1cbbb12ac0106c3f16410e7f2c781d328350ae7cf02e86301b2",
+     "file": "hd_gen_unet_a.onnx",
+     "size": 863463718,
+     "sha256": "ea8769b3379d090a69d6e17cd00c1ba9c3ea1f792567fad1a3fdde6b2ca9efe0",
      "parts": [
       {
-       "file": "hd_gen_unet.onnx.part00",
+       "file": "hd_gen_unet_a.onnx.part00",
        "size": 95000000,
-       "sha256": "bfb7eb3958515777e9c09a6d4695751d2979e148420a11d46f0af39140b5a72c"
+       "sha256": "933a49ad38cfbf3fad4271b2a60f998c74fa4730eace4bfb54300df0a25c4652"
       },
       {
-       "file": "hd_gen_unet.onnx.part01",
+       "file": "hd_gen_unet_a.onnx.part01",
        "size": 95000000,
-       "sha256": "b4e1aede8c656438f6ad8fa8e2d6d42b5be075ce2bf9443c85f502365d7ec3f2"
+       "sha256": "4d4d6a36fa8cac6d75ec2582c66aedb66450c559fbf069622a56f9969ba6fc83"
       },
       {
-       "file": "hd_gen_unet.onnx.part02",
+       "file": "hd_gen_unet_a.onnx.part02",
        "size": 95000000,
-       "sha256": "c35b5a00181295836f545039e45c6b0e33d334576dce5a6827a18cc2cb3f5e61"
+       "sha256": "c9b96554b06c2c12690912384fc2635b07ccd6df2325a90efa5e2cb5c847fb47"
       },
       {
-       "file": "hd_gen_unet.onnx.part03",
+       "file": "hd_gen_unet_a.onnx.part03",
        "size": 95000000,
-       "sha256": "f03ef07d23b7027096935ff6767df50394ad570ce2ca74d6ffd15ea7637723fa"
+       "sha256": "4b32de2710d1403073982bcda4d78c5947762cc6ce1ee171a186da96d58972d0"
       },
       {
-       "file": "hd_gen_unet.onnx.part04",
+       "file": "hd_gen_unet_a.onnx.part04",
        "size": 95000000,
-       "sha256": "72d04192187b358b60d89ffffefe00099250339a32e0784d7b9afaf6f64cc772"
+       "sha256": "66ff825dd32c124f050fc1786727492636df6c9ab903754f55e55ca4b4c1a44f"
       },
       {
-       "file": "hd_gen_unet.onnx.part05",
+       "file": "hd_gen_unet_a.onnx.part05",
        "size": 95000000,
-       "sha256": "dd37d97bab3af9a9f199ef0afd59c05321b91f3cd323d39de22822eb8aeffefd"
+       "sha256": "f18ac1a3c28c5481807dee3b23c40f790f1679e6db8977d9c500626049663e60"
       },
       {
-       "file": "hd_gen_unet.onnx.part06",
+       "file": "hd_gen_unet_a.onnx.part06",
        "size": 95000000,
-       "sha256": "d7a6be941439e60b1a0892aea700240707492ba380a17f4c725828bd09e6bc65"
+       "sha256": "55653ea988f57f0615ae91ee5749e95f596a169af944a0a0de6c99ccaf2bb2f9"
       },
       {
-       "file": "hd_gen_unet.onnx.part07",
+       "file": "hd_gen_unet_a.onnx.part07",
        "size": 95000000,
-       "sha256": "367cc3a1d2702a167b11fcbf37aa45ee09117a74811ffcadbb5087c378459a87"
+       "sha256": "d9942e638cdc14befa66a1acdb8d3274acb71b2bbab4fa263b4caf5d50c45629"
       },
       {
-       "file": "hd_gen_unet.onnx.part08",
+       "file": "hd_gen_unet_a.onnx.part08",
        "size": 95000000,
-       "sha256": "9f11c406c7bb0b8275549a6a16c664d181136f0202f299515d7d19a3f123243c"
+       "sha256": "f178766739c0f6e61983a8c262699331c9e3e872d0b6b7f97a0b8688f5c3f605"
       },
       {
-       "file": "hd_gen_unet.onnx.part09",
-       "size": 8463236,
-       "sha256": "b61d0900c3d51b94b224cd17c49f95cde05a5840bfd21c3af18ba53c0b04b579"
+       "file": "hd_gen_unet_a.onnx.part09",
+       "size": 8463718,
+       "sha256": "4c93d3f18b2150475712b40ab29a4f05a68578dcc37efeb2098d21d6861ecd85"
       }
      ]
+    },
+    {
+     "file": "hd_gen_adapter.onnx",
+     "size": 77104016,
+     "sha256": "2c3bace514cf1e883a72b84c88ce7287f8c994223cd9edc284effd032b7c5635"
     },
     {
      "file": "hd_gen_taesd_enc.onnx",
@@ -381,16 +386,21 @@
      "sha256": "efb30dc80682b0933f3e903b2c3f598f05a2792694560556cd907ca9b67d79fa"
     },
     {
+     "file": "hd_gen_neg.bin",
+     "size": 236544,
+     "sha256": "20d0a4eb9417e22e8c4c1db39517a7a460c82a2877a1385819e7486528568eaa"
+    },
+    {
      "file": "hd_gen_webtoon.bin",
      "size": 236544,
-     "sha256": "c84ee70efd9ebc58b7fac264bb03350041a1d9499767187ea4e2d2ac0651f1d7"
+     "sha256": "0cd67c43cc59755eae00d1f68edf4f0e1f7dfee54072e7fc4a430055dc722274"
     }
    ],
-   "size": 885523292,
+   "size": 962864334,
    "min_ram_mb": 7500,
-   "license": "CreativeML OpenRAIL-M (모델) · MIT (노출 판정 opennsfw2) · MIT (TAESD)",
-   "source": "https://huggingface.co/Lykon/dreamshaper-8 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2",
-   "model": "DreamShaper 8 + LCM-LoRA (int8)"
+   "license": "CreativeML OpenRAIL-M (모델) · Apache-2.0 (T2I-Adapter) · MIT (TAESD, opennsfw2)",
+   "source": "https://huggingface.co/Lykon/dreamshaper-8 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2 · https://huggingface.co/TencentARC/t2iadapter_canny_sd15v2",
+   "model": "DreamShaper 8 + LCM-LoRA (int8) + T2I-Adapter canny"
   },
   {
    "id": "gen_semireal",
@@ -399,61 +409,66 @@
    "pack": "gen",
    "files": [
     {
-     "file": "hd_gen_unet.onnx",
-     "size": 863463236,
-     "sha256": "edfe33a84e7ed1cbbb12ac0106c3f16410e7f2c781d328350ae7cf02e86301b2",
+     "file": "hd_gen_unet_a.onnx",
+     "size": 863463718,
+     "sha256": "ea8769b3379d090a69d6e17cd00c1ba9c3ea1f792567fad1a3fdde6b2ca9efe0",
      "parts": [
       {
-       "file": "hd_gen_unet.onnx.part00",
+       "file": "hd_gen_unet_a.onnx.part00",
        "size": 95000000,
-       "sha256": "bfb7eb3958515777e9c09a6d4695751d2979e148420a11d46f0af39140b5a72c"
+       "sha256": "933a49ad38cfbf3fad4271b2a60f998c74fa4730eace4bfb54300df0a25c4652"
       },
       {
-       "file": "hd_gen_unet.onnx.part01",
+       "file": "hd_gen_unet_a.onnx.part01",
        "size": 95000000,
-       "sha256": "b4e1aede8c656438f6ad8fa8e2d6d42b5be075ce2bf9443c85f502365d7ec3f2"
+       "sha256": "4d4d6a36fa8cac6d75ec2582c66aedb66450c559fbf069622a56f9969ba6fc83"
       },
       {
-       "file": "hd_gen_unet.onnx.part02",
+       "file": "hd_gen_unet_a.onnx.part02",
        "size": 95000000,
-       "sha256": "c35b5a00181295836f545039e45c6b0e33d334576dce5a6827a18cc2cb3f5e61"
+       "sha256": "c9b96554b06c2c12690912384fc2635b07ccd6df2325a90efa5e2cb5c847fb47"
       },
       {
-       "file": "hd_gen_unet.onnx.part03",
+       "file": "hd_gen_unet_a.onnx.part03",
        "size": 95000000,
-       "sha256": "f03ef07d23b7027096935ff6767df50394ad570ce2ca74d6ffd15ea7637723fa"
+       "sha256": "4b32de2710d1403073982bcda4d78c5947762cc6ce1ee171a186da96d58972d0"
       },
       {
-       "file": "hd_gen_unet.onnx.part04",
+       "file": "hd_gen_unet_a.onnx.part04",
        "size": 95000000,
-       "sha256": "72d04192187b358b60d89ffffefe00099250339a32e0784d7b9afaf6f64cc772"
+       "sha256": "66ff825dd32c124f050fc1786727492636df6c9ab903754f55e55ca4b4c1a44f"
       },
       {
-       "file": "hd_gen_unet.onnx.part05",
+       "file": "hd_gen_unet_a.onnx.part05",
        "size": 95000000,
-       "sha256": "dd37d97bab3af9a9f199ef0afd59c05321b91f3cd323d39de22822eb8aeffefd"
+       "sha256": "f18ac1a3c28c5481807dee3b23c40f790f1679e6db8977d9c500626049663e60"
       },
       {
-       "file": "hd_gen_unet.onnx.part06",
+       "file": "hd_gen_unet_a.onnx.part06",
        "size": 95000000,
-       "sha256": "d7a6be941439e60b1a0892aea700240707492ba380a17f4c725828bd09e6bc65"
+       "sha256": "55653ea988f57f0615ae91ee5749e95f596a169af944a0a0de6c99ccaf2bb2f9"
       },
       {
-       "file": "hd_gen_unet.onnx.part07",
+       "file": "hd_gen_unet_a.onnx.part07",
        "size": 95000000,
-       "sha256": "367cc3a1d2702a167b11fcbf37aa45ee09117a74811ffcadbb5087c378459a87"
+       "sha256": "d9942e638cdc14befa66a1acdb8d3274acb71b2bbab4fa263b4caf5d50c45629"
       },
       {
-       "file": "hd_gen_unet.onnx.part08",
+       "file": "hd_gen_unet_a.onnx.part08",
        "size": 95000000,
-       "sha256": "9f11c406c7bb0b8275549a6a16c664d181136f0202f299515d7d19a3f123243c"
+       "sha256": "f178766739c0f6e61983a8c262699331c9e3e872d0b6b7f97a0b8688f5c3f605"
       },
       {
-       "file": "hd_gen_unet.onnx.part09",
-       "size": 8463236,
-       "sha256": "b61d0900c3d51b94b224cd17c49f95cde05a5840bfd21c3af18ba53c0b04b579"
+       "file": "hd_gen_unet_a.onnx.part09",
+       "size": 8463718,
+       "sha256": "4c93d3f18b2150475712b40ab29a4f05a68578dcc37efeb2098d21d6861ecd85"
       }
      ]
+    },
+    {
+     "file": "hd_gen_adapter.onnx",
+     "size": 77104016,
+     "sha256": "2c3bace514cf1e883a72b84c88ce7287f8c994223cd9edc284effd032b7c5635"
     },
     {
      "file": "hd_gen_taesd_enc.onnx",
@@ -471,16 +486,21 @@
      "sha256": "efb30dc80682b0933f3e903b2c3f598f05a2792694560556cd907ca9b67d79fa"
     },
     {
+     "file": "hd_gen_neg.bin",
+     "size": 236544,
+     "sha256": "20d0a4eb9417e22e8c4c1db39517a7a460c82a2877a1385819e7486528568eaa"
+    },
+    {
      "file": "hd_gen_semireal.bin",
      "size": 236544,
-     "sha256": "2ee672e32d3e26c63fceeab28bb4a8b49fb0d4533bac93c5fc200c6974de03b5"
+     "sha256": "5700ed170bdd1521d975c3724dfa7a4bda5f6c349cd7ca47f9b83f7ceae97048"
     }
    ],
-   "size": 885523292,
+   "size": 962864334,
    "min_ram_mb": 7500,
-   "license": "CreativeML OpenRAIL-M (모델) · MIT (노출 판정 opennsfw2) · MIT (TAESD)",
-   "source": "https://huggingface.co/Lykon/dreamshaper-8 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2",
-   "model": "DreamShaper 8 + LCM-LoRA (int8)"
+   "license": "CreativeML OpenRAIL-M (모델) · Apache-2.0 (T2I-Adapter) · MIT (TAESD, opennsfw2)",
+   "source": "https://huggingface.co/Lykon/dreamshaper-8 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2 · https://huggingface.co/TencentARC/t2iadapter_canny_sd15v2",
+   "model": "DreamShaper 8 + LCM-LoRA (int8) + T2I-Adapter canny"
   },
   {
    "id": "gen_anime",
@@ -489,61 +509,66 @@
    "pack": "gen",
    "files": [
     {
-     "file": "hd_gen_unet.onnx",
-     "size": 863463236,
-     "sha256": "edfe33a84e7ed1cbbb12ac0106c3f16410e7f2c781d328350ae7cf02e86301b2",
+     "file": "hd_gen_unet_a.onnx",
+     "size": 863463718,
+     "sha256": "ea8769b3379d090a69d6e17cd00c1ba9c3ea1f792567fad1a3fdde6b2ca9efe0",
      "parts": [
       {
-       "file": "hd_gen_unet.onnx.part00",
+       "file": "hd_gen_unet_a.onnx.part00",
        "size": 95000000,
-       "sha256": "bfb7eb3958515777e9c09a6d4695751d2979e148420a11d46f0af39140b5a72c"
+       "sha256": "933a49ad38cfbf3fad4271b2a60f998c74fa4730eace4bfb54300df0a25c4652"
       },
       {
-       "file": "hd_gen_unet.onnx.part01",
+       "file": "hd_gen_unet_a.onnx.part01",
        "size": 95000000,
-       "sha256": "b4e1aede8c656438f6ad8fa8e2d6d42b5be075ce2bf9443c85f502365d7ec3f2"
+       "sha256": "4d4d6a36fa8cac6d75ec2582c66aedb66450c559fbf069622a56f9969ba6fc83"
       },
       {
-       "file": "hd_gen_unet.onnx.part02",
+       "file": "hd_gen_unet_a.onnx.part02",
        "size": 95000000,
-       "sha256": "c35b5a00181295836f545039e45c6b0e33d334576dce5a6827a18cc2cb3f5e61"
+       "sha256": "c9b96554b06c2c12690912384fc2635b07ccd6df2325a90efa5e2cb5c847fb47"
       },
       {
-       "file": "hd_gen_unet.onnx.part03",
+       "file": "hd_gen_unet_a.onnx.part03",
        "size": 95000000,
-       "sha256": "f03ef07d23b7027096935ff6767df50394ad570ce2ca74d6ffd15ea7637723fa"
+       "sha256": "4b32de2710d1403073982bcda4d78c5947762cc6ce1ee171a186da96d58972d0"
       },
       {
-       "file": "hd_gen_unet.onnx.part04",
+       "file": "hd_gen_unet_a.onnx.part04",
        "size": 95000000,
-       "sha256": "72d04192187b358b60d89ffffefe00099250339a32e0784d7b9afaf6f64cc772"
+       "sha256": "66ff825dd32c124f050fc1786727492636df6c9ab903754f55e55ca4b4c1a44f"
       },
       {
-       "file": "hd_gen_unet.onnx.part05",
+       "file": "hd_gen_unet_a.onnx.part05",
        "size": 95000000,
-       "sha256": "dd37d97bab3af9a9f199ef0afd59c05321b91f3cd323d39de22822eb8aeffefd"
+       "sha256": "f18ac1a3c28c5481807dee3b23c40f790f1679e6db8977d9c500626049663e60"
       },
       {
-       "file": "hd_gen_unet.onnx.part06",
+       "file": "hd_gen_unet_a.onnx.part06",
        "size": 95000000,
-       "sha256": "d7a6be941439e60b1a0892aea700240707492ba380a17f4c725828bd09e6bc65"
+       "sha256": "55653ea988f57f0615ae91ee5749e95f596a169af944a0a0de6c99ccaf2bb2f9"
       },
       {
-       "file": "hd_gen_unet.onnx.part07",
+       "file": "hd_gen_unet_a.onnx.part07",
        "size": 95000000,
-       "sha256": "367cc3a1d2702a167b11fcbf37aa45ee09117a74811ffcadbb5087c378459a87"
+       "sha256": "d9942e638cdc14befa66a1acdb8d3274acb71b2bbab4fa263b4caf5d50c45629"
       },
       {
-       "file": "hd_gen_unet.onnx.part08",
+       "file": "hd_gen_unet_a.onnx.part08",
        "size": 95000000,
-       "sha256": "9f11c406c7bb0b8275549a6a16c664d181136f0202f299515d7d19a3f123243c"
+       "sha256": "f178766739c0f6e61983a8c262699331c9e3e872d0b6b7f97a0b8688f5c3f605"
       },
       {
-       "file": "hd_gen_unet.onnx.part09",
-       "size": 8463236,
-       "sha256": "b61d0900c3d51b94b224cd17c49f95cde05a5840bfd21c3af18ba53c0b04b579"
+       "file": "hd_gen_unet_a.onnx.part09",
+       "size": 8463718,
+       "sha256": "4c93d3f18b2150475712b40ab29a4f05a68578dcc37efeb2098d21d6861ecd85"
       }
      ]
+    },
+    {
+     "file": "hd_gen_adapter.onnx",
+     "size": 77104016,
+     "sha256": "2c3bace514cf1e883a72b84c88ce7287f8c994223cd9edc284effd032b7c5635"
     },
     {
      "file": "hd_gen_taesd_enc.onnx",
@@ -561,16 +586,21 @@
      "sha256": "efb30dc80682b0933f3e903b2c3f598f05a2792694560556cd907ca9b67d79fa"
     },
     {
+     "file": "hd_gen_neg.bin",
+     "size": 236544,
+     "sha256": "20d0a4eb9417e22e8c4c1db39517a7a460c82a2877a1385819e7486528568eaa"
+    },
+    {
      "file": "hd_gen_anime.bin",
      "size": 236544,
-     "sha256": "fb7b7719df85fea375efe6c8de6fb1b9bbe930a7650dfc33497d61ffc4970dc3"
+     "sha256": "97c4e950120e832ec50b0b59f7bb428c45dd27c914843c53a7289d424bfccd6f"
     }
    ],
-   "size": 885523292,
+   "size": 962864334,
    "min_ram_mb": 7500,
-   "license": "CreativeML OpenRAIL-M (모델) · MIT (노출 판정 opennsfw2) · MIT (TAESD)",
-   "source": "https://huggingface.co/Lykon/dreamshaper-8 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2",
-   "model": "DreamShaper 8 + LCM-LoRA (int8)"
+   "license": "CreativeML OpenRAIL-M (모델) · Apache-2.0 (T2I-Adapter) · MIT (TAESD, opennsfw2)",
+   "source": "https://huggingface.co/Lykon/dreamshaper-8 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2 · https://huggingface.co/TencentARC/t2iadapter_canny_sd15v2",
+   "model": "DreamShaper 8 + LCM-LoRA (int8) + T2I-Adapter canny"
   },
   {
    "id": "gen_watercolor",
@@ -579,61 +609,66 @@
    "pack": "gen",
    "files": [
     {
-     "file": "hd_gen_unet.onnx",
-     "size": 863463236,
-     "sha256": "edfe33a84e7ed1cbbb12ac0106c3f16410e7f2c781d328350ae7cf02e86301b2",
+     "file": "hd_gen_unet_a.onnx",
+     "size": 863463718,
+     "sha256": "ea8769b3379d090a69d6e17cd00c1ba9c3ea1f792567fad1a3fdde6b2ca9efe0",
      "parts": [
       {
-       "file": "hd_gen_unet.onnx.part00",
+       "file": "hd_gen_unet_a.onnx.part00",
        "size": 95000000,
-       "sha256": "bfb7eb3958515777e9c09a6d4695751d2979e148420a11d46f0af39140b5a72c"
+       "sha256": "933a49ad38cfbf3fad4271b2a60f998c74fa4730eace4bfb54300df0a25c4652"
       },
       {
-       "file": "hd_gen_unet.onnx.part01",
+       "file": "hd_gen_unet_a.onnx.part01",
        "size": 95000000,
-       "sha256": "b4e1aede8c656438f6ad8fa8e2d6d42b5be075ce2bf9443c85f502365d7ec3f2"
+       "sha256": "4d4d6a36fa8cac6d75ec2582c66aedb66450c559fbf069622a56f9969ba6fc83"
       },
       {
-       "file": "hd_gen_unet.onnx.part02",
+       "file": "hd_gen_unet_a.onnx.part02",
        "size": 95000000,
-       "sha256": "c35b5a00181295836f545039e45c6b0e33d334576dce5a6827a18cc2cb3f5e61"
+       "sha256": "c9b96554b06c2c12690912384fc2635b07ccd6df2325a90efa5e2cb5c847fb47"
       },
       {
-       "file": "hd_gen_unet.onnx.part03",
+       "file": "hd_gen_unet_a.onnx.part03",
        "size": 95000000,
-       "sha256": "f03ef07d23b7027096935ff6767df50394ad570ce2ca74d6ffd15ea7637723fa"
+       "sha256": "4b32de2710d1403073982bcda4d78c5947762cc6ce1ee171a186da96d58972d0"
       },
       {
-       "file": "hd_gen_unet.onnx.part04",
+       "file": "hd_gen_unet_a.onnx.part04",
        "size": 95000000,
-       "sha256": "72d04192187b358b60d89ffffefe00099250339a32e0784d7b9afaf6f64cc772"
+       "sha256": "66ff825dd32c124f050fc1786727492636df6c9ab903754f55e55ca4b4c1a44f"
       },
       {
-       "file": "hd_gen_unet.onnx.part05",
+       "file": "hd_gen_unet_a.onnx.part05",
        "size": 95000000,
-       "sha256": "dd37d97bab3af9a9f199ef0afd59c05321b91f3cd323d39de22822eb8aeffefd"
+       "sha256": "f18ac1a3c28c5481807dee3b23c40f790f1679e6db8977d9c500626049663e60"
       },
       {
-       "file": "hd_gen_unet.onnx.part06",
+       "file": "hd_gen_unet_a.onnx.part06",
        "size": 95000000,
-       "sha256": "d7a6be941439e60b1a0892aea700240707492ba380a17f4c725828bd09e6bc65"
+       "sha256": "55653ea988f57f0615ae91ee5749e95f596a169af944a0a0de6c99ccaf2bb2f9"
       },
       {
-       "file": "hd_gen_unet.onnx.part07",
+       "file": "hd_gen_unet_a.onnx.part07",
        "size": 95000000,
-       "sha256": "367cc3a1d2702a167b11fcbf37aa45ee09117a74811ffcadbb5087c378459a87"
+       "sha256": "d9942e638cdc14befa66a1acdb8d3274acb71b2bbab4fa263b4caf5d50c45629"
       },
       {
-       "file": "hd_gen_unet.onnx.part08",
+       "file": "hd_gen_unet_a.onnx.part08",
        "size": 95000000,
-       "sha256": "9f11c406c7bb0b8275549a6a16c664d181136f0202f299515d7d19a3f123243c"
+       "sha256": "f178766739c0f6e61983a8c262699331c9e3e872d0b6b7f97a0b8688f5c3f605"
       },
       {
-       "file": "hd_gen_unet.onnx.part09",
-       "size": 8463236,
-       "sha256": "b61d0900c3d51b94b224cd17c49f95cde05a5840bfd21c3af18ba53c0b04b579"
+       "file": "hd_gen_unet_a.onnx.part09",
+       "size": 8463718,
+       "sha256": "4c93d3f18b2150475712b40ab29a4f05a68578dcc37efeb2098d21d6861ecd85"
       }
      ]
+    },
+    {
+     "file": "hd_gen_adapter.onnx",
+     "size": 77104016,
+     "sha256": "2c3bace514cf1e883a72b84c88ce7287f8c994223cd9edc284effd032b7c5635"
     },
     {
      "file": "hd_gen_taesd_enc.onnx",
@@ -651,16 +686,21 @@
      "sha256": "efb30dc80682b0933f3e903b2c3f598f05a2792694560556cd907ca9b67d79fa"
     },
     {
+     "file": "hd_gen_neg.bin",
+     "size": 236544,
+     "sha256": "20d0a4eb9417e22e8c4c1db39517a7a460c82a2877a1385819e7486528568eaa"
+    },
+    {
      "file": "hd_gen_watercolor.bin",
      "size": 236544,
-     "sha256": "4198643df15c85aa18115630140e30803517da707a376b9da7ed56fd46a2bce8"
+     "sha256": "873ee87bccb4f0197e1c76dfee5650beca5459d9d0d5acec81b4c4840fa38cda"
     }
    ],
-   "size": 885523292,
+   "size": 962864334,
    "min_ram_mb": 7500,
-   "license": "CreativeML OpenRAIL-M (모델) · MIT (노출 판정 opennsfw2) · MIT (TAESD)",
-   "source": "https://huggingface.co/Lykon/dreamshaper-8 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2",
-   "model": "DreamShaper 8 + LCM-LoRA (int8)"
+   "license": "CreativeML OpenRAIL-M (모델) · Apache-2.0 (T2I-Adapter) · MIT (TAESD, opennsfw2)",
+   "source": "https://huggingface.co/Lykon/dreamshaper-8 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2 · https://huggingface.co/TencentARC/t2iadapter_canny_sd15v2",
+   "model": "DreamShaper 8 + LCM-LoRA (int8) + T2I-Adapter canny"
   },
   {
    "id": "gen_oil",
@@ -669,61 +709,66 @@
    "pack": "gen",
    "files": [
     {
-     "file": "hd_gen_unet.onnx",
-     "size": 863463236,
-     "sha256": "edfe33a84e7ed1cbbb12ac0106c3f16410e7f2c781d328350ae7cf02e86301b2",
+     "file": "hd_gen_unet_a.onnx",
+     "size": 863463718,
+     "sha256": "ea8769b3379d090a69d6e17cd00c1ba9c3ea1f792567fad1a3fdde6b2ca9efe0",
      "parts": [
       {
-       "file": "hd_gen_unet.onnx.part00",
+       "file": "hd_gen_unet_a.onnx.part00",
        "size": 95000000,
-       "sha256": "bfb7eb3958515777e9c09a6d4695751d2979e148420a11d46f0af39140b5a72c"
+       "sha256": "933a49ad38cfbf3fad4271b2a60f998c74fa4730eace4bfb54300df0a25c4652"
       },
       {
-       "file": "hd_gen_unet.onnx.part01",
+       "file": "hd_gen_unet_a.onnx.part01",
        "size": 95000000,
-       "sha256": "b4e1aede8c656438f6ad8fa8e2d6d42b5be075ce2bf9443c85f502365d7ec3f2"
+       "sha256": "4d4d6a36fa8cac6d75ec2582c66aedb66450c559fbf069622a56f9969ba6fc83"
       },
       {
-       "file": "hd_gen_unet.onnx.part02",
+       "file": "hd_gen_unet_a.onnx.part02",
        "size": 95000000,
-       "sha256": "c35b5a00181295836f545039e45c6b0e33d334576dce5a6827a18cc2cb3f5e61"
+       "sha256": "c9b96554b06c2c12690912384fc2635b07ccd6df2325a90efa5e2cb5c847fb47"
       },
       {
-       "file": "hd_gen_unet.onnx.part03",
+       "file": "hd_gen_unet_a.onnx.part03",
        "size": 95000000,
-       "sha256": "f03ef07d23b7027096935ff6767df50394ad570ce2ca74d6ffd15ea7637723fa"
+       "sha256": "4b32de2710d1403073982bcda4d78c5947762cc6ce1ee171a186da96d58972d0"
       },
       {
-       "file": "hd_gen_unet.onnx.part04",
+       "file": "hd_gen_unet_a.onnx.part04",
        "size": 95000000,
-       "sha256": "72d04192187b358b60d89ffffefe00099250339a32e0784d7b9afaf6f64cc772"
+       "sha256": "66ff825dd32c124f050fc1786727492636df6c9ab903754f55e55ca4b4c1a44f"
       },
       {
-       "file": "hd_gen_unet.onnx.part05",
+       "file": "hd_gen_unet_a.onnx.part05",
        "size": 95000000,
-       "sha256": "dd37d97bab3af9a9f199ef0afd59c05321b91f3cd323d39de22822eb8aeffefd"
+       "sha256": "f18ac1a3c28c5481807dee3b23c40f790f1679e6db8977d9c500626049663e60"
       },
       {
-       "file": "hd_gen_unet.onnx.part06",
+       "file": "hd_gen_unet_a.onnx.part06",
        "size": 95000000,
-       "sha256": "d7a6be941439e60b1a0892aea700240707492ba380a17f4c725828bd09e6bc65"
+       "sha256": "55653ea988f57f0615ae91ee5749e95f596a169af944a0a0de6c99ccaf2bb2f9"
       },
       {
-       "file": "hd_gen_unet.onnx.part07",
+       "file": "hd_gen_unet_a.onnx.part07",
        "size": 95000000,
-       "sha256": "367cc3a1d2702a167b11fcbf37aa45ee09117a74811ffcadbb5087c378459a87"
+       "sha256": "d9942e638cdc14befa66a1acdb8d3274acb71b2bbab4fa263b4caf5d50c45629"
       },
       {
-       "file": "hd_gen_unet.onnx.part08",
+       "file": "hd_gen_unet_a.onnx.part08",
        "size": 95000000,
-       "sha256": "9f11c406c7bb0b8275549a6a16c664d181136f0202f299515d7d19a3f123243c"
+       "sha256": "f178766739c0f6e61983a8c262699331c9e3e872d0b6b7f97a0b8688f5c3f605"
       },
       {
-       "file": "hd_gen_unet.onnx.part09",
-       "size": 8463236,
-       "sha256": "b61d0900c3d51b94b224cd17c49f95cde05a5840bfd21c3af18ba53c0b04b579"
+       "file": "hd_gen_unet_a.onnx.part09",
+       "size": 8463718,
+       "sha256": "4c93d3f18b2150475712b40ab29a4f05a68578dcc37efeb2098d21d6861ecd85"
       }
      ]
+    },
+    {
+     "file": "hd_gen_adapter.onnx",
+     "size": 77104016,
+     "sha256": "2c3bace514cf1e883a72b84c88ce7287f8c994223cd9edc284effd032b7c5635"
     },
     {
      "file": "hd_gen_taesd_enc.onnx",
@@ -741,16 +786,21 @@
      "sha256": "efb30dc80682b0933f3e903b2c3f598f05a2792694560556cd907ca9b67d79fa"
     },
     {
+     "file": "hd_gen_neg.bin",
+     "size": 236544,
+     "sha256": "20d0a4eb9417e22e8c4c1db39517a7a460c82a2877a1385819e7486528568eaa"
+    },
+    {
      "file": "hd_gen_oil.bin",
      "size": 236544,
-     "sha256": "3d990bb131091138ef83186134defe330b91b4993193cb35335b3c5bc6ddea0f"
+     "sha256": "504a0a5f637834db3321b2883331bf101adc2e86164941693164849f63355985"
     }
    ],
-   "size": 885523292,
+   "size": 962864334,
    "min_ram_mb": 7500,
-   "license": "CreativeML OpenRAIL-M (모델) · MIT (노출 판정 opennsfw2) · MIT (TAESD)",
-   "source": "https://huggingface.co/Lykon/dreamshaper-8 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2",
-   "model": "DreamShaper 8 + LCM-LoRA (int8)"
+   "license": "CreativeML OpenRAIL-M (모델) · Apache-2.0 (T2I-Adapter) · MIT (TAESD, opennsfw2)",
+   "source": "https://huggingface.co/Lykon/dreamshaper-8 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2 · https://huggingface.co/TencentARC/t2iadapter_canny_sd15v2",
+   "model": "DreamShaper 8 + LCM-LoRA (int8) + T2I-Adapter canny"
   },
   {
    "id": "gen_3d",
@@ -759,61 +809,66 @@
    "pack": "gen",
    "files": [
     {
-     "file": "hd_gen_unet.onnx",
-     "size": 863463236,
-     "sha256": "edfe33a84e7ed1cbbb12ac0106c3f16410e7f2c781d328350ae7cf02e86301b2",
+     "file": "hd_gen_unet_a.onnx",
+     "size": 863463718,
+     "sha256": "ea8769b3379d090a69d6e17cd00c1ba9c3ea1f792567fad1a3fdde6b2ca9efe0",
      "parts": [
       {
-       "file": "hd_gen_unet.onnx.part00",
+       "file": "hd_gen_unet_a.onnx.part00",
        "size": 95000000,
-       "sha256": "bfb7eb3958515777e9c09a6d4695751d2979e148420a11d46f0af39140b5a72c"
+       "sha256": "933a49ad38cfbf3fad4271b2a60f998c74fa4730eace4bfb54300df0a25c4652"
       },
       {
-       "file": "hd_gen_unet.onnx.part01",
+       "file": "hd_gen_unet_a.onnx.part01",
        "size": 95000000,
-       "sha256": "b4e1aede8c656438f6ad8fa8e2d6d42b5be075ce2bf9443c85f502365d7ec3f2"
+       "sha256": "4d4d6a36fa8cac6d75ec2582c66aedb66450c559fbf069622a56f9969ba6fc83"
       },
       {
-       "file": "hd_gen_unet.onnx.part02",
+       "file": "hd_gen_unet_a.onnx.part02",
        "size": 95000000,
-       "sha256": "c35b5a00181295836f545039e45c6b0e33d334576dce5a6827a18cc2cb3f5e61"
+       "sha256": "c9b96554b06c2c12690912384fc2635b07ccd6df2325a90efa5e2cb5c847fb47"
       },
       {
-       "file": "hd_gen_unet.onnx.part03",
+       "file": "hd_gen_unet_a.onnx.part03",
        "size": 95000000,
-       "sha256": "f03ef07d23b7027096935ff6767df50394ad570ce2ca74d6ffd15ea7637723fa"
+       "sha256": "4b32de2710d1403073982bcda4d78c5947762cc6ce1ee171a186da96d58972d0"
       },
       {
-       "file": "hd_gen_unet.onnx.part04",
+       "file": "hd_gen_unet_a.onnx.part04",
        "size": 95000000,
-       "sha256": "72d04192187b358b60d89ffffefe00099250339a32e0784d7b9afaf6f64cc772"
+       "sha256": "66ff825dd32c124f050fc1786727492636df6c9ab903754f55e55ca4b4c1a44f"
       },
       {
-       "file": "hd_gen_unet.onnx.part05",
+       "file": "hd_gen_unet_a.onnx.part05",
        "size": 95000000,
-       "sha256": "dd37d97bab3af9a9f199ef0afd59c05321b91f3cd323d39de22822eb8aeffefd"
+       "sha256": "f18ac1a3c28c5481807dee3b23c40f790f1679e6db8977d9c500626049663e60"
       },
       {
-       "file": "hd_gen_unet.onnx.part06",
+       "file": "hd_gen_unet_a.onnx.part06",
        "size": 95000000,
-       "sha256": "d7a6be941439e60b1a0892aea700240707492ba380a17f4c725828bd09e6bc65"
+       "sha256": "55653ea988f57f0615ae91ee5749e95f596a169af944a0a0de6c99ccaf2bb2f9"
       },
       {
-       "file": "hd_gen_unet.onnx.part07",
+       "file": "hd_gen_unet_a.onnx.part07",
        "size": 95000000,
-       "sha256": "367cc3a1d2702a167b11fcbf37aa45ee09117a74811ffcadbb5087c378459a87"
+       "sha256": "d9942e638cdc14befa66a1acdb8d3274acb71b2bbab4fa263b4caf5d50c45629"
       },
       {
-       "file": "hd_gen_unet.onnx.part08",
+       "file": "hd_gen_unet_a.onnx.part08",
        "size": 95000000,
-       "sha256": "9f11c406c7bb0b8275549a6a16c664d181136f0202f299515d7d19a3f123243c"
+       "sha256": "f178766739c0f6e61983a8c262699331c9e3e872d0b6b7f97a0b8688f5c3f605"
       },
       {
-       "file": "hd_gen_unet.onnx.part09",
-       "size": 8463236,
-       "sha256": "b61d0900c3d51b94b224cd17c49f95cde05a5840bfd21c3af18ba53c0b04b579"
+       "file": "hd_gen_unet_a.onnx.part09",
+       "size": 8463718,
+       "sha256": "4c93d3f18b2150475712b40ab29a4f05a68578dcc37efeb2098d21d6861ecd85"
       }
      ]
+    },
+    {
+     "file": "hd_gen_adapter.onnx",
+     "size": 77104016,
+     "sha256": "2c3bace514cf1e883a72b84c88ce7287f8c994223cd9edc284effd032b7c5635"
     },
     {
      "file": "hd_gen_taesd_enc.onnx",
@@ -831,16 +886,21 @@
      "sha256": "efb30dc80682b0933f3e903b2c3f598f05a2792694560556cd907ca9b67d79fa"
     },
     {
+     "file": "hd_gen_neg.bin",
+     "size": 236544,
+     "sha256": "20d0a4eb9417e22e8c4c1db39517a7a460c82a2877a1385819e7486528568eaa"
+    },
+    {
      "file": "hd_gen_3d.bin",
      "size": 236544,
-     "sha256": "a90a510232cf73beb18fcf6c4bcded6e8f9916c2e9cf4810438b6a8aed87456b"
+     "sha256": "e5a10224af9fcfcc1e188ef2a424bc077b8f21e8619857ba6f4635329d042f3f"
     }
    ],
-   "size": 885523292,
+   "size": 962864334,
    "min_ram_mb": 7500,
-   "license": "CreativeML OpenRAIL-M (모델) · MIT (노출 판정 opennsfw2) · MIT (TAESD)",
-   "source": "https://huggingface.co/Lykon/dreamshaper-8 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2",
-   "model": "DreamShaper 8 + LCM-LoRA (int8)"
+   "license": "CreativeML OpenRAIL-M (모델) · Apache-2.0 (T2I-Adapter) · MIT (TAESD, opennsfw2)",
+   "source": "https://huggingface.co/Lykon/dreamshaper-8 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2 · https://huggingface.co/TencentARC/t2iadapter_canny_sd15v2",
+   "model": "DreamShaper 8 + LCM-LoRA (int8) + T2I-Adapter canny"
   }
  ]
 }

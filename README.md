@@ -55,3 +55,10 @@
 ## 주의
 - 각 모델의 라이선스는 원 저장소를 따른다. DCT-Net 가중치는 공식 배포(ModelScope)가 아닌 공개 변환본(ZTMIDGO/Anime)에서 변환했다 — 출시 전 공식 파일로 교체·확인 예정.
 - fast-neural-style 의 화풍 원본 그림(candy·mosaic·pointilism·rain princess) 권리는 따로 확인 필요.
+
+## 생성형 팩 v2 (2026-12-10, manifest v3)
+- `hd_gen_unet_a.onnx` (863MB, 조각 part00~09) — 같은 UNet 에 윤곽 어댑터 특징 입력 4개(`adapter_0..3`: [1,320,h,w] [1,640,h/2,w/2] [1,1280,h/4,w/4] [1,1280,h/8,w/8])를 더함. 0 을 넣으면 예전과 같음. 예전 `hd_gen_unet.onnx` 조각은 지움.
+- `hd_gen_adapter.onnx` (74MB) — T2I-Adapter canny (TencentARC/t2iadapter_canny_sd15v2, Apache-2.0), int8. 입력 cond [1,1,H,W] 0/1 윤곽(Canny: 가우시안 σ1.4 → 소벨 L1 → 문턱 50/100), 출력 특징 4개.
+- `hd_gen_neg.bin` — 금지어(노출) 임베딩. 앱이 앞 절반 단계에 CFG 2.0 으로 씀(옷 유지).
+- `hd_gen_*.bin` — 문구 다시 만듦: 여성 편향 낱말(pretty face·big eyes·cute 등) 뺌, 끝에 ", same person, same hairstyle, fully clothed, modest outfit, same clothes as the photo".
+- 앱 설정(v413): 강도 0.25~0.65, 4스텝, 윤곽 ×1.0 을 앞 2스텝에만, 긴 변 512 비율 유지(64 배수로 가장자리 채움 후 잘라냄). 만든 곳: hyper-app `tools/imggen/gen_adapter.py`, `gen_embed.py`.
