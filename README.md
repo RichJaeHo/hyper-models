@@ -62,3 +62,16 @@
 - `hd_gen_neg.bin` — 금지어(노출) 임베딩. 앱이 앞 절반 단계에 CFG 2.0 으로 씀(옷 유지).
 - `hd_gen_*.bin` — 문구 다시 만듦: 여성 편향 낱말(pretty face·big eyes·cute 등) 뺌, 끝에 ", same person, same hairstyle, fully clothed, modest outfit, same clothes as the photo".
 - 앱 설정(v413): 강도 0.25~0.65, 4스텝, 윤곽 ×1.0 을 앞 2스텝에만, 긴 변 512 비율 유지(64 배수로 가장자리 채움 후 잘라냄). 만든 곳: hyper-app `tools/imggen/gen_adapter.py`, `gen_embed.py`.
+
+## 생성형 화풍 전용 팩 (2026-12-10, manifest v4)
+생성형을 4개 팩으로 나눔. 공통 파일(`hd_gen_adapter.onnx`, `hd_gen_taesd_enc/dec.onnx`, `hd_nsfw.onnx`)은 한 번만 받음.
+| 팩 | 스타일 | 엔진(UNet int8 + LCM-LoRA + 어댑터 입력) | 원 모델 · 라이선스 |
+|---|---|---|---|
+| `gen` 기본 | 반실사·수채화·유화 | `hd_gen_unet_a.onnx` | DreamShaper 8 (Lykon) · OpenRAIL-M |
+| `gen_toon` 웹툰 | 웹툰 | `hd_gen_unet_aam.onnx` | AAM AnyLora AnimeMix (Lykon) · OpenRAIL-M |
+| `gen_ani` 애니 | 애니 | `hd_gen_unet_cf.onnx` | Counterfeit V2.5 (gsdf) · OpenRAIL-M |
+| `gen_3d` 3D | 3D 캐릭터 | `hd_gen_unet_3da.onnx` | 3D Animation Diffusion (Lykon, HF 사본 Yntec/3Danimation) · OpenRAIL-M |
+
+- 각 엔진 863MB → 95MB 조각 10개(`.partNN`). 금지어 임베딩은 엔진마다(`hd_gen_neg_{aam,cf,3da}.bin`), 화풍 임베딩도 그 모델의 글자 인코더로 만듦.
+- MeinaMix 는 '돈 버는 생성 서비스 금지' 추가 조항이 있어 넣지 않음.
+- 만든 곳: hyper-app `tools/imggen/gen_pack.py`(가지 gen-test).

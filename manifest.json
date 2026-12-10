@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "base_url": "https://github.com/RichJaeHo/hyper-models/raw/main/models/",
  "common": [
   {
@@ -306,62 +306,62 @@
    "id": "gen_webtoon",
    "name": "웹툰",
    "family": "gen",
-   "pack": "gen",
+   "pack": "gen_toon",
    "files": [
     {
-     "file": "hd_gen_unet_a.onnx",
-     "size": 863463718,
-     "sha256": "ea8769b3379d090a69d6e17cd00c1ba9c3ea1f792567fad1a3fdde6b2ca9efe0",
+     "file": "hd_gen_unet_aam.onnx",
+     "size": 863463717,
+     "sha256": "ad1a136604d7fda5b097b73966d69fa526946c7eddcf372d217dcd96aa26a1e0",
      "parts": [
       {
-       "file": "hd_gen_unet_a.onnx.part00",
+       "file": "hd_gen_unet_aam.onnx.part00",
        "size": 95000000,
-       "sha256": "933a49ad38cfbf3fad4271b2a60f998c74fa4730eace4bfb54300df0a25c4652"
+       "sha256": "dff2839456f85226a2a6bad9a471d99f9f519633338cd66bf7885f484a403042"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part01",
+       "file": "hd_gen_unet_aam.onnx.part01",
        "size": 95000000,
-       "sha256": "4d4d6a36fa8cac6d75ec2582c66aedb66450c559fbf069622a56f9969ba6fc83"
+       "sha256": "95e7cd17b5eb100e617fbb0f9a4346a55e3840fa51de269913a998ce16004ec5"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part02",
+       "file": "hd_gen_unet_aam.onnx.part02",
        "size": 95000000,
-       "sha256": "c9b96554b06c2c12690912384fc2635b07ccd6df2325a90efa5e2cb5c847fb47"
+       "sha256": "eebf5d3dea7d2e6fd7bdf7d722c249e745b2f93e9dc481ba40bcc25127eda97d"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part03",
+       "file": "hd_gen_unet_aam.onnx.part03",
        "size": 95000000,
-       "sha256": "4b32de2710d1403073982bcda4d78c5947762cc6ce1ee171a186da96d58972d0"
+       "sha256": "b4b3c63d68bf85e49a3a9df50b0d6fe6ac9196bdff00cfab2396a071a3df12e4"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part04",
+       "file": "hd_gen_unet_aam.onnx.part04",
        "size": 95000000,
-       "sha256": "66ff825dd32c124f050fc1786727492636df6c9ab903754f55e55ca4b4c1a44f"
+       "sha256": "cf92da9a1eee1cb21343c11e8c6218269aa319d44088735d4fb477102a35ac39"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part05",
+       "file": "hd_gen_unet_aam.onnx.part05",
        "size": 95000000,
-       "sha256": "f18ac1a3c28c5481807dee3b23c40f790f1679e6db8977d9c500626049663e60"
+       "sha256": "57c60aab9a4ac7bab7a16c15b746c0267984fe54fb1971f6c08f2a10f5ef4e6b"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part06",
+       "file": "hd_gen_unet_aam.onnx.part06",
        "size": 95000000,
-       "sha256": "55653ea988f57f0615ae91ee5749e95f596a169af944a0a0de6c99ccaf2bb2f9"
+       "sha256": "c6bf529fa6ae87d21d757d579a48ec82a4be398ec6b30a7633e1bff38f592f8a"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part07",
+       "file": "hd_gen_unet_aam.onnx.part07",
        "size": 95000000,
-       "sha256": "d9942e638cdc14befa66a1acdb8d3274acb71b2bbab4fa263b4caf5d50c45629"
+       "sha256": "47c99add9b6ff84aaad1aed5fb080a780cded00c3c852b3e3bb9cd49abf78c70"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part08",
+       "file": "hd_gen_unet_aam.onnx.part08",
        "size": 95000000,
-       "sha256": "f178766739c0f6e61983a8c262699331c9e3e872d0b6b7f97a0b8688f5c3f605"
+       "sha256": "b092f892560d9a2b8c7154f670dc617e91cf068787c7a862db0a197ac8198050"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part09",
-       "size": 8463718,
-       "sha256": "4c93d3f18b2150475712b40ab29a4f05a68578dcc37efeb2098d21d6861ecd85"
+       "file": "hd_gen_unet_aam.onnx.part09",
+       "size": 8463717,
+       "sha256": "082fc3336caa9a65156d074316db1523f020da52bc54b6c26bd08c7b708c75ea"
       }
      ]
     },
@@ -386,21 +386,21 @@
      "sha256": "efb30dc80682b0933f3e903b2c3f598f05a2792694560556cd907ca9b67d79fa"
     },
     {
-     "file": "hd_gen_neg.bin",
+     "file": "hd_gen_neg_aam.bin",
      "size": 236544,
-     "sha256": "20d0a4eb9417e22e8c4c1db39517a7a460c82a2877a1385819e7486528568eaa"
+     "sha256": "c1ce913faa157d76eccdb9682c43c481f733762b947332b339626bc1c07d6b60"
     },
     {
      "file": "hd_gen_webtoon.bin",
      "size": 236544,
-     "sha256": "0cd67c43cc59755eae00d1f68edf4f0e1f7dfee54072e7fc4a430055dc722274"
+     "sha256": "39ed2bbfc61b878a1215f4a38d230381b386d1e57bef18298f1fc0d504e9fc22"
     }
    ],
-   "size": 962864334,
+   "size": 962864333,
    "min_ram_mb": 7500,
    "license": "CreativeML OpenRAIL-M (모델) · Apache-2.0 (T2I-Adapter) · MIT (TAESD, opennsfw2)",
-   "source": "https://huggingface.co/Lykon/dreamshaper-8 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2 · https://huggingface.co/TencentARC/t2iadapter_canny_sd15v2",
-   "model": "DreamShaper 8 + LCM-LoRA (int8) + T2I-Adapter canny"
+   "source": "https://huggingface.co/Lykon/AAM_AnyLora_AnimeMix · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://huggingface.co/TencentARC/t2iadapter_canny_sd15v2 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2",
+   "model": "AAM AnyLora AnimeMix (Lykon) + LCM-LoRA (int8) + T2I-Adapter canny"
   },
   {
    "id": "gen_semireal",
@@ -506,62 +506,62 @@
    "id": "gen_anime",
    "name": "애니",
    "family": "gen",
-   "pack": "gen",
+   "pack": "gen_ani",
    "files": [
     {
-     "file": "hd_gen_unet_a.onnx",
-     "size": 863463718,
-     "sha256": "ea8769b3379d090a69d6e17cd00c1ba9c3ea1f792567fad1a3fdde6b2ca9efe0",
+     "file": "hd_gen_unet_cf.onnx",
+     "size": 863463716,
+     "sha256": "918d85249be43b5a1a379ce47211c19beb1849014de64a3e7b57057c586e850d",
      "parts": [
       {
-       "file": "hd_gen_unet_a.onnx.part00",
+       "file": "hd_gen_unet_cf.onnx.part00",
        "size": 95000000,
-       "sha256": "933a49ad38cfbf3fad4271b2a60f998c74fa4730eace4bfb54300df0a25c4652"
+       "sha256": "645bbed27005ce4dbfb1c705e956f75170f3b3762e50fac79acbad73d6a5b61e"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part01",
+       "file": "hd_gen_unet_cf.onnx.part01",
        "size": 95000000,
-       "sha256": "4d4d6a36fa8cac6d75ec2582c66aedb66450c559fbf069622a56f9969ba6fc83"
+       "sha256": "9c0f893ef5a9926e64e277fc844ecfac92f6f97bab8db2b1614919b33176eac7"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part02",
+       "file": "hd_gen_unet_cf.onnx.part02",
        "size": 95000000,
-       "sha256": "c9b96554b06c2c12690912384fc2635b07ccd6df2325a90efa5e2cb5c847fb47"
+       "sha256": "3ef7b1dab015c204708483a268ddd42b797b0c4e71d243f799467fc385c73993"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part03",
+       "file": "hd_gen_unet_cf.onnx.part03",
        "size": 95000000,
-       "sha256": "4b32de2710d1403073982bcda4d78c5947762cc6ce1ee171a186da96d58972d0"
+       "sha256": "a2a0956bc5c58fce6c8e5104b4b391a9152d176838a1c79ae2758df0d9f0d9af"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part04",
+       "file": "hd_gen_unet_cf.onnx.part04",
        "size": 95000000,
-       "sha256": "66ff825dd32c124f050fc1786727492636df6c9ab903754f55e55ca4b4c1a44f"
+       "sha256": "cde814196d74a7e9d38be59152b0924ff5b3f5018cf11ac565e468d7a0f88f6f"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part05",
+       "file": "hd_gen_unet_cf.onnx.part05",
        "size": 95000000,
-       "sha256": "f18ac1a3c28c5481807dee3b23c40f790f1679e6db8977d9c500626049663e60"
+       "sha256": "8f4addfb0027b401bf5f80ca5d6ac58b683886a9b6ab12e83b1e7fc02045eeda"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part06",
+       "file": "hd_gen_unet_cf.onnx.part06",
        "size": 95000000,
-       "sha256": "55653ea988f57f0615ae91ee5749e95f596a169af944a0a0de6c99ccaf2bb2f9"
+       "sha256": "5c0927baf9cbdb697b7de299756911adedf783f5f9a7d03f5f5d2f6aa8fdc334"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part07",
+       "file": "hd_gen_unet_cf.onnx.part07",
        "size": 95000000,
-       "sha256": "d9942e638cdc14befa66a1acdb8d3274acb71b2bbab4fa263b4caf5d50c45629"
+       "sha256": "6f82b94e1a7cc2e806cd77d3392ab36233ac2485b18653a0c5d3d24a5ba42cf5"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part08",
+       "file": "hd_gen_unet_cf.onnx.part08",
        "size": 95000000,
-       "sha256": "f178766739c0f6e61983a8c262699331c9e3e872d0b6b7f97a0b8688f5c3f605"
+       "sha256": "c53f098d5a51c6ee0e1aabb7828886f3659b3855c56732964a15edfb6c4ad7da"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part09",
-       "size": 8463718,
-       "sha256": "4c93d3f18b2150475712b40ab29a4f05a68578dcc37efeb2098d21d6861ecd85"
+       "file": "hd_gen_unet_cf.onnx.part09",
+       "size": 8463716,
+       "sha256": "e5cfbf493dacf719ea738b7069fdfb98ee0f17f2c89a464cc57cd365dab69abf"
       }
      ]
     },
@@ -586,21 +586,21 @@
      "sha256": "efb30dc80682b0933f3e903b2c3f598f05a2792694560556cd907ca9b67d79fa"
     },
     {
-     "file": "hd_gen_neg.bin",
+     "file": "hd_gen_neg_cf.bin",
      "size": 236544,
-     "sha256": "20d0a4eb9417e22e8c4c1db39517a7a460c82a2877a1385819e7486528568eaa"
+     "sha256": "9792916a42fb1f943beb2e30c72cc8cb9f40daaf91d984b01171dda12a026af4"
     },
     {
      "file": "hd_gen_anime.bin",
      "size": 236544,
-     "sha256": "97c4e950120e832ec50b0b59f7bb428c45dd27c914843c53a7289d424bfccd6f"
+     "sha256": "52564490393de941cb8c3455a091ae252968fee6750e0d2ed4405b77659d9493"
     }
    ],
-   "size": 962864334,
+   "size": 962864332,
    "min_ram_mb": 7500,
    "license": "CreativeML OpenRAIL-M (모델) · Apache-2.0 (T2I-Adapter) · MIT (TAESD, opennsfw2)",
-   "source": "https://huggingface.co/Lykon/dreamshaper-8 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2 · https://huggingface.co/TencentARC/t2iadapter_canny_sd15v2",
-   "model": "DreamShaper 8 + LCM-LoRA (int8) + T2I-Adapter canny"
+   "source": "https://huggingface.co/gsdf/Counterfeit-V2.5 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://huggingface.co/TencentARC/t2iadapter_canny_sd15v2 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2",
+   "model": "Counterfeit V2.5 (gsdf) + LCM-LoRA (int8) + T2I-Adapter canny"
   },
   {
    "id": "gen_watercolor",
@@ -806,62 +806,62 @@
    "id": "gen_3d",
    "name": "3D 캐릭터",
    "family": "gen",
-   "pack": "gen",
+   "pack": "gen_3d",
    "files": [
     {
-     "file": "hd_gen_unet_a.onnx",
-     "size": 863463718,
-     "sha256": "ea8769b3379d090a69d6e17cd00c1ba9c3ea1f792567fad1a3fdde6b2ca9efe0",
+     "file": "hd_gen_unet_3da.onnx",
+     "size": 863463715,
+     "sha256": "bde1a0cc2e08621f15f42f9911b4b4c7eb6a69b6f6ab4254ae26ed4762709dc8",
      "parts": [
       {
-       "file": "hd_gen_unet_a.onnx.part00",
+       "file": "hd_gen_unet_3da.onnx.part00",
        "size": 95000000,
-       "sha256": "933a49ad38cfbf3fad4271b2a60f998c74fa4730eace4bfb54300df0a25c4652"
+       "sha256": "76cb0067a32f6babb895007ff38fa9067defa423ce2155cc03252dc8785efd7c"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part01",
+       "file": "hd_gen_unet_3da.onnx.part01",
        "size": 95000000,
-       "sha256": "4d4d6a36fa8cac6d75ec2582c66aedb66450c559fbf069622a56f9969ba6fc83"
+       "sha256": "28a8be953305b3323fda2c6097986816f3461427be9f68bd6dbc8c10cbacd063"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part02",
+       "file": "hd_gen_unet_3da.onnx.part02",
        "size": 95000000,
-       "sha256": "c9b96554b06c2c12690912384fc2635b07ccd6df2325a90efa5e2cb5c847fb47"
+       "sha256": "08b243688ad48edf162109ddd0af467e6f79347599d1a2a81efd41cc1a8571d5"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part03",
+       "file": "hd_gen_unet_3da.onnx.part03",
        "size": 95000000,
-       "sha256": "4b32de2710d1403073982bcda4d78c5947762cc6ce1ee171a186da96d58972d0"
+       "sha256": "8aed288fe6d16c6bef6cd3a6d16dd2b10efa917d45bb87b17e8a7fdc74b3c3e7"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part04",
+       "file": "hd_gen_unet_3da.onnx.part04",
        "size": 95000000,
-       "sha256": "66ff825dd32c124f050fc1786727492636df6c9ab903754f55e55ca4b4c1a44f"
+       "sha256": "b5ac7c32d29b9440054bbff84f5d971e9add9a5f2e6972f67d872f52f1ee6d66"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part05",
+       "file": "hd_gen_unet_3da.onnx.part05",
        "size": 95000000,
-       "sha256": "f18ac1a3c28c5481807dee3b23c40f790f1679e6db8977d9c500626049663e60"
+       "sha256": "32b251a2f621314a768ed4b6ce4be08d402d7c38dd99d278a1ad2f1f8e182021"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part06",
+       "file": "hd_gen_unet_3da.onnx.part06",
        "size": 95000000,
-       "sha256": "55653ea988f57f0615ae91ee5749e95f596a169af944a0a0de6c99ccaf2bb2f9"
+       "sha256": "e34000b2d5383f002a43c68b9105ea6d43a29e88a0370c14acfc3c527165c656"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part07",
+       "file": "hd_gen_unet_3da.onnx.part07",
        "size": 95000000,
-       "sha256": "d9942e638cdc14befa66a1acdb8d3274acb71b2bbab4fa263b4caf5d50c45629"
+       "sha256": "f01f8c89f7b0cdd0d78536619a9d08bd500cb60569e9a41604e03c8add6e5594"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part08",
+       "file": "hd_gen_unet_3da.onnx.part08",
        "size": 95000000,
-       "sha256": "f178766739c0f6e61983a8c262699331c9e3e872d0b6b7f97a0b8688f5c3f605"
+       "sha256": "175ee6ed42a68dd2f469cbfe0f1aae1320612965ddaff495576ea050745c94b9"
       },
       {
-       "file": "hd_gen_unet_a.onnx.part09",
-       "size": 8463718,
-       "sha256": "4c93d3f18b2150475712b40ab29a4f05a68578dcc37efeb2098d21d6861ecd85"
+       "file": "hd_gen_unet_3da.onnx.part09",
+       "size": 8463715,
+       "sha256": "85a75066b92c7b71b89860770647b0a7ff2def2e53eb567a94dd6a2b7e9c155e"
       }
      ]
     },
@@ -886,21 +886,21 @@
      "sha256": "efb30dc80682b0933f3e903b2c3f598f05a2792694560556cd907ca9b67d79fa"
     },
     {
-     "file": "hd_gen_neg.bin",
+     "file": "hd_gen_neg_3da.bin",
      "size": 236544,
-     "sha256": "20d0a4eb9417e22e8c4c1db39517a7a460c82a2877a1385819e7486528568eaa"
+     "sha256": "febde5ac79e96cbc3ea8e992082b29afb4341c1b3de00a04826db10a7e8c1b88"
     },
     {
      "file": "hd_gen_3d.bin",
      "size": 236544,
-     "sha256": "e5a10224af9fcfcc1e188ef2a424bc077b8f21e8619857ba6f4635329d042f3f"
+     "sha256": "f4ad7c6aa1c3cb61c162d587a8edb971b0382452da172085d3610dc82277563e"
     }
    ],
-   "size": 962864334,
+   "size": 962864331,
    "min_ram_mb": 7500,
    "license": "CreativeML OpenRAIL-M (모델) · Apache-2.0 (T2I-Adapter) · MIT (TAESD, opennsfw2)",
-   "source": "https://huggingface.co/Lykon/dreamshaper-8 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2 · https://huggingface.co/TencentARC/t2iadapter_canny_sd15v2",
-   "model": "DreamShaper 8 + LCM-LoRA (int8) + T2I-Adapter canny"
+   "source": "https://huggingface.co/Yntec/3Danimation · https://civitai.com/models/118086 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://huggingface.co/TencentARC/t2iadapter_canny_sd15v2 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2",
+   "model": "3D Animation Diffusion (Lykon) + LCM-LoRA (int8) + T2I-Adapter canny"
   }
  ]
 }
