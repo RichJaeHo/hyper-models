@@ -246,3 +246,151 @@ Required follow-up:
 2. Preserve the actual fp16 conversion script, ONNX Runtime/ONNX tool versions, conversion flags, and a reproducible output hash.
 3. Resolve the BSD-3-Clause versus Apache-2.0 declaration conflict for the model artifacts in writing.
 4. Review the style exemplar and training dataset rights separately from the implementation/model repository license.
+
+
+## Generative model pack audit (all six styles and shared components)
+
+Audit scope: all six `family=gen` entries in manifest v4, their common ONNX components, derived text-embedding binaries, and the current exporter sources in `RichJaeHo/hyper-app`. This section records what the checked-in source actually proves and separates it from mutable upstream references and unverified conversion lineage.
+
+### Six style-to-base-model assignments
+
+| Style ID | Manifest base model reference | Model-card license metadata | Local merged/quantized UNet |
+|---|---|---|---|
+| `gen_webtoon` (웹툰) | `Lykon/AAM_AnyLora_AnimeMix` | CreativeML OpenRAIL-M | `hd_gen_unet_aam.onnx` |
+| `gen_semireal` (반실사 화보) | `Lykon/dreamshaper-8` | CreativeML OpenRAIL-M | `hd_gen_unet_a.onnx` |
+| `gen_anime` (애니) | `gsdf/Counterfeit-V2.5` | CreativeML OpenRAIL-M | `hd_gen_unet_cf.onnx` |
+| `gen_watercolor` (수채화) | `Lykon/dreamshaper-8` | CreativeML OpenRAIL-M | `hd_gen_unet_a.onnx` |
+| `gen_oil` (유화) | `Lykon/dreamshaper-8` | CreativeML OpenRAIL-M | `hd_gen_unet_a.onnx` |
+| `gen_3d` (3D 캐릭터) | `Yntec/3Danimation (manifest mirror; README also links CivitAI 118086)` | CreativeML OpenRAIL-M on mirror; original lineage/terms unresolved | `hd_gen_unet_3da.onnx` |
+
+The Hugging Face model cards currently show CreativeML OpenRAIL-M for DreamShaper 8, AAM AnyLora AnimeMix, Counterfeit V2.5, and the Yntec 3Danimation mirror. AAM's card identifies it as fine-tuned from Stable Diffusion v1.5. These model-card labels are evidence of the displayed terms, not proof that every source component, training image, mirror, or converted local artifact has cleared redistribution rights.
+
+### Reproducible transformation facts from checked-in exporter code
+
+Exporter source files and their Git blob IDs:
+
+| Source file | Git blob SHA-1 |
+|---|---|
+| `tools/imggen/gen_pack.py` | `677cf8386acc0ce03dcd6afb1393359c4fccffbe` |
+| `tools/imggen/gen_adapter.py` | `f460a00e70553527757b8a5595b0df8347f9dd5c` |
+| `tools/imggen/gen_embed.py` | `0a81cbdfd457d8b1482c489d7d6b6d0da92ca78a` |
+| `tools/imggen/gen_export.py` | `ab402c792a487e56e5405c3958a04a06cb69bb62` |
+| `.github/workflows/gen-export.yml` | `b81c29885fbfda89d6ceba0a1be48a48a2aeaecd` |
+
+1. **Base UNet and text encoder:** `gen_pack.py` reads `CFG["repo"]`, loads that repository with `StableDiffusionPipeline.from_pretrained(REPO, torch_dtype=torch.float32)`, and does not pass an immutable `revision`. It loads `latent-consistency/lcm-lora-sdv1-5`, fuses the LoRA into the UNet, then exports the UNet wrapper with ONNX opset 17 and dynamic spatial axes. The ONNX is dynamically quantized to QUInt8 for Conv/MatMul/Gemm. Thus the local engine is a derivative of the selected base model plus LCM-LoRA, not a standalone base checkpoint.
+2. **LCM-LoRA source:** Hugging Face API snapshot reports repository revision `cf2fced511dbe7e26c8d1d397e728fbab875db4b`, license metadata `openrail++`, and base model `runwayml/stable-diffusion-v1-5`. The exporter does not pin that revision, so the recorded SHA is a current inspected snapshot, not proof that this exact revision was used for the local exports.
+3. **T2I-Adapter:** `gen_adapter.py` loads `TencentARC/t2iadapter_canny_sd15v2` by mutable repo ID, exports ONNX opset 17, then dynamically quantizes weights to QUInt8. The model card displays Apache-2.0. The local manifest names the shared file `hd_gen_adapter.onnx` (77,104,016 bytes), but the current script emits `hd_gen_adapter_canny.onnx` and `hd_gen_adapter_canny_int8.onnx`. This filename/output mismatch means the current checked-in script alone does **not** prove that the manifest artifact was produced by that exact run or that exact output.
+4. **TAESD:** `gen_export.py` loads `madebyollin/taesd`, exports encoder and decoder ONNX files with opset 17. The model card displays MIT. No immutable revision is passed to `from_pretrained`.
+5. **Text embeddings:** `gen_pack.py` computes each style embedding from the selected model's own tokenizer and text encoder and serializes float32 `[1,77,768]` arrays. It also creates a negative-prompt embedding per model pack. The style prompt strings are supplied through runtime `CFG`; the repository contains defaults in `gen_embed.py`, but there is no committed run configuration proving the exact strings used for every published embedding.
+6. **NSFW classifier:** README identifies `opennsfw2` (MIT implementation) and Yahoo Open-NSFW weights (BSD-2). The current checked-in exporter scripts do not contain the ONNX conversion path for `hd_nsfw.onnx`; no exact upstream checkpoint revision, export script, preprocessing graph, or conversion record is available in this repository snapshot. Therefore the implementation license cannot be treated as proof of the ONNX weight artifact's full provenance.
+
+### Local generated artifact inventory
+
+The following assembled UNet digests and sizes are read from manifest v4. The repository stores each assembled ONNX as ten Git-tracked parts; part SHA-1 values below are Git blob identifiers (not SHA-256 of the assembled model).
+
+| Assembled ONNX | Bytes | Manifest SHA-256 | Style |
+|---|---:|---|---|
+| `hd_gen_unet_a.onnx` | 863,463,718 | `ea8769b3379d090a69d6e17cd00c1ba9c3ea1f792567fad1a3fdde6b2ca9efe0` | gen_semireal |
+| `hd_gen_unet_aam.onnx` | 863,463,717 | `ad1a136604d7fda5b097b73966d69fa526946c7eddcf372d217dcd96aa26a1e0` | gen_webtoon |
+| `hd_gen_unet_cf.onnx` | 863,463,716 | `918d85249be43b5a1a379ce47211c19beb1849014de64a3e7b57057c586e850d` | gen_anime |
+| `hd_gen_unet_3da.onnx` | 863,463,715 | `bde1a0cc2e08621f15f42f9911b4b4c7eb6a69b6f6ab4254ae26ed4762709dc8` | gen_3d |
+
+#### All tracked UNet part blobs
+
+| Git path | Bytes | Git blob SHA-1 |
+|---|---:|---|
+| `models/hd_gen_unet_a.onnx.part00` | 95,000,000 | `9566f103695fdc8e7858319eca8d73da7b98f95c` |
+| `models/hd_gen_unet_a.onnx.part01` | 95,000,000 | `dc6b3a5ead1deaf97fae3f47d4b7d23fa5648115` |
+| `models/hd_gen_unet_a.onnx.part02` | 95,000,000 | `d84eb4d66718d6dbed93374c9e7898cee001aa4a` |
+| `models/hd_gen_unet_a.onnx.part03` | 95,000,000 | `704c728ecb57412539815138344bc0d0e77ef7f0` |
+| `models/hd_gen_unet_a.onnx.part04` | 95,000,000 | `bdb2f16640d18177ec961f6ef25fda2a881271bb` |
+| `models/hd_gen_unet_a.onnx.part05` | 95,000,000 | `750d1f42ccb62b1966030194aa5314c6b0e852c4` |
+| `models/hd_gen_unet_a.onnx.part06` | 95,000,000 | `ccbe0d4bb457d8dedf9ae720c0546d28c4d76e9c` |
+| `models/hd_gen_unet_a.onnx.part07` | 95,000,000 | `4a5af73dff6c3ccd1c7f8eaf4d35f5cc32046525` |
+| `models/hd_gen_unet_a.onnx.part08` | 95,000,000 | `62916cc870f162ec575f8c27284130a16ba0acff` |
+| `models/hd_gen_unet_a.onnx.part09` | 8,463,718 | `1f96584937f61ce4b2683243c5e4f8f8623677e6` |
+| `models/hd_gen_unet_aam.onnx.part00` | 95,000,000 | `b3457c4423808e96f789164f76069adc901491ca` |
+| `models/hd_gen_unet_aam.onnx.part01` | 95,000,000 | `51f7e05f238bd683345d712eee76c61b2485509e` |
+| `models/hd_gen_unet_aam.onnx.part02` | 95,000,000 | `27ebdd038126ba26a97c229608fb9723fb49005c` |
+| `models/hd_gen_unet_aam.onnx.part03` | 95,000,000 | `fd7e7e50834c806e5860c1818a1fa704591d1a55` |
+| `models/hd_gen_unet_aam.onnx.part04` | 95,000,000 | `35fdb2baeecd72e15cc23456160ec8d16e79c495` |
+| `models/hd_gen_unet_aam.onnx.part05` | 95,000,000 | `a0a854e153fcf1392baaaf3c36ac2a8882d8ea6a` |
+| `models/hd_gen_unet_aam.onnx.part06` | 95,000,000 | `8108d0a58b8dd9b9977e19f10644d6bba5bdcd47` |
+| `models/hd_gen_unet_aam.onnx.part07` | 95,000,000 | `ab80eb3f4f476da7859e115fc3bcf803e8b55609` |
+| `models/hd_gen_unet_aam.onnx.part08` | 95,000,000 | `32da5551ed92dba0d0369f721a4d5745330fd912` |
+| `models/hd_gen_unet_aam.onnx.part09` | 8,463,717 | `e27b41e4b60d2e37f892d365e957fa4fa88a12e7` |
+| `models/hd_gen_unet_cf.onnx.part00` | 95,000,000 | `95e795cea9045969b78236e6e739bfd4a9c9e295` |
+| `models/hd_gen_unet_cf.onnx.part01` | 95,000,000 | `b44a9eecb92bb0952cea4da615984b7dc7ecf8cb` |
+| `models/hd_gen_unet_cf.onnx.part02` | 95,000,000 | `7c04dfdf057590ca5621c45e2bb612ecbc3dad46` |
+| `models/hd_gen_unet_cf.onnx.part03` | 95,000,000 | `1cd41e0fb8fe0780b624231d9d6106bf389c0004` |
+| `models/hd_gen_unet_cf.onnx.part04` | 95,000,000 | `e07812783a19385dec9492c4ab6a142afc0a3ec2` |
+| `models/hd_gen_unet_cf.onnx.part05` | 95,000,000 | `281af969994a4623244871af2ded44878d7f3c96` |
+| `models/hd_gen_unet_cf.onnx.part06` | 95,000,000 | `33255a9fef8c3db51afa1a16c1b6911fd619c9cd` |
+| `models/hd_gen_unet_cf.onnx.part07` | 95,000,000 | `5877b053e9ad929bdd47b5f0978e985c73153f51` |
+| `models/hd_gen_unet_cf.onnx.part08` | 95,000,000 | `bf08f93285ce234b67316b4d6354b7ed5db70653` |
+| `models/hd_gen_unet_cf.onnx.part09` | 8,463,716 | `a372a7c6543d82c19cd85c8036b6cbfa9559b6a1` |
+| `models/hd_gen_unet_3da.onnx.part00` | 95,000,000 | `6b36363416bfdd8d5bd4ca6e978a5c59cf804361` |
+| `models/hd_gen_unet_3da.onnx.part01` | 95,000,000 | `4cb3766d3c24666d5be1f4e3f06a91582bd9fefc` |
+| `models/hd_gen_unet_3da.onnx.part02` | 95,000,000 | `0ddac5b96538ba6f6762b227329b2841c810c4d7` |
+| `models/hd_gen_unet_3da.onnx.part03` | 95,000,000 | `391fff6442bf982afe2efb32751b12283b84de7c` |
+| `models/hd_gen_unet_3da.onnx.part04` | 95,000,000 | `5c0cedfc73de49cbfe23a774d0dd3899b9bd0333` |
+| `models/hd_gen_unet_3da.onnx.part05` | 95,000,000 | `c38f59be3630c059dc66be0891878ef8368f52c1` |
+| `models/hd_gen_unet_3da.onnx.part06` | 95,000,000 | `0d134f8778da245ec379fa0be4569da3b7329e80` |
+| `models/hd_gen_unet_3da.onnx.part07` | 95,000,000 | `89a4cab518e1a857a2c56162f5cb4d6996e3655c` |
+| `models/hd_gen_unet_3da.onnx.part08` | 95,000,000 | `be1a205e71482a7df0dc403bdb4f04028d0065a3` |
+| `models/hd_gen_unet_3da.onnx.part09` | 8,463,715 | `ba88eef2095efc7a6e74775e860232eef011a209` |
+
+#### Shared and per-style generated files
+
+| File | Bytes | Manifest SHA-256 | Git blob SHA-1 |
+|---|---:|---|---|
+| `hd_gen_adapter.onnx` | 77,104,016 | `2c3bace514cf1e883a72b84c88ce7287f8c994223cd9edc284effd032b7c5635` | `b05064e7b38b0ef79a9d5bfbfb68e7dade18df39` |
+| `hd_gen_taesd_enc.onnx` | 4,910,603 | `19110d93d77b6e5fa5a57cac6d35e468765254e77fe02d6065b19ed0e5494d56` | `19768d4f5f4da4330ffa1ed32d2c663b378ef29b` |
+| `hd_gen_taesd_dec.onnx` | 4,912,510 | `a63b4d2dd146254f9cddb2744f5d8487f8f36f9cf285078df6d2149449f1fc66` | `8395778c149753e61d923a35cb8dff428cbf51ab` |
+| `hd_nsfw.onnx` | 12,000,399 | `efb30dc80682b0933f3e903b2c3f598f05a2792694560556cd907ca9b67d79fa` | `34a94448d0bd665de5db0b6e015976aa95803a7e` |
+| `hd_gen_neg_aam.bin` | 236,544 | `c1ce913faa157d76eccdb9682c43c481f733762b947332b339626bc1c07d6b60` | `87ad29cd6163a47723914289a98e3b19081245a1` |
+| `hd_gen_neg.bin` | 236,544 | `20d0a4eb9417e22e8c4c1db39517a7a460c82a2877a1385819e7486528568eaa` | `735f82f070e1f058ec127526e62052af95c8cecd` |
+| `hd_gen_neg_cf.bin` | 236,544 | `9792916a42fb1f943beb2e30c72cc8cb9f40daaf91d984b01171dda12a026af4` | `eef518b48a889fcfe9a294e3e724f90ede65ab0c` |
+| `hd_gen_neg_3da.bin` | 236,544 | `febde5ac79e96cbc3ea8e992082b29afb4341c1b3de00a04826db10a7e8c1b88` | `33b3fbdb87d759a4731d271f8310c739df906a4c` |
+| `hd_gen_webtoon.bin` | 236,544 | `39ed2bbfc61b878a1215f4a38d230381b386d1e57bef18298f1fc0d504e9fc22` | `48efc885e9e0c3378236054055a5c608b4a8fb23` |
+| `hd_gen_semireal.bin` | 236,544 | `5700ed170bdd1521d975c3724dfa7a4bda5f6c349cd7ca47f9b83f7ceae97048` | `0e37e23aeb59524198098fc8838375c9898ea07c` |
+| `hd_gen_anime.bin` | 236,544 | `52564490393de941cb8c3455a091ae252968fee6750e0d2ed4405b77659d9493` | `09ab669d17e2ef0b59a37b0420656d10265785dc` |
+| `hd_gen_watercolor.bin` | 236,544 | `873ee87bccb4f0197e1c76dfee5650beca5459d9d0d5acec81b4c4840fa38cda` | `3e0b60ae4c6150d3520aee07f5abd83684bc9719` |
+| `hd_gen_oil.bin` | 236,544 | `504a0a5f637834db3321b2883331bf101adc2e86164941693164849f63355985` | `b274e5664f1f825bfd54bf8939d79d608d3debfa` |
+| `hd_gen_3d.bin` | 236,544 | `f4ad7c6aa1c3cb61c162d587a8edb971b0382452da172085d3610dc82277563e` | `2afc8882c7a56ab08a430814c43d0d4e015cf2cd` |
+
+Manifest values above were read from the checked-in manifest and Git tree. The audit did not download/reassemble the model parts or recompute SHA-256 from the actual binary bytes; these are recorded manifest claims, not independent binary verification.
+
+### License and lineage assessment
+
+- **Base checkpoints:** The four model cards above currently display CreativeML OpenRAIL-M. That license family contains use restrictions and redistribution conditions; preserve the exact license text and model-card attribution with each redistributed derivative. A short metadata label is not a substitute for checking the full license version and its attachment to each checkpoint.
+- **LCM-LoRA:** Model card metadata displays OpenRAIL++; the upstream inspected immutable snapshot is `cf2fced511dbe7e26c8d1d397e728fbab875db4b`. Because the exporter does not pin a revision, the local fused UNets are not tied to that exact snapshot.
+- **T2I-Adapter:** Model card displays Apache-2.0. However, the checked-in script's output names do not match the manifest artifact name; retain the manifest artifact as provenance-incomplete until the actual export/rename record is found.
+- **TAESD:** Model card displays MIT. Local ONNX export script is present, but the source revision and package versions are not pinned.
+- **3D animation model:** The manifest points to `Yntec/3Danimation` and CivitAI model ID 118086. The Hugging Face mirror displays OpenRAIL-M, but this audit has not established whether the mirror is the original creator's canonical release, whether its terms cover the original model artifact, or whether all underlying assets have the same grant. Treat creator/source lineage and redistribution rights as **unresolved**.
+- **NSFW classifier:** README attributes implementation and weights to different origins (opennsfw2 MIT / Yahoo Open-NSFW BSD-2). The local ONNX conversion provenance is missing, so preserve both notices and do not infer the ONNX artifact is fully cleared from the wrapper package license alone.
+- **Base model and derived artifacts:** The local UNet files fuse LCM-LoRA into the base UNet and apply dynamic int8 quantization; the style embedding files are generated from the selected model's text encoder. These are derivative artifacts. Their redistribution analysis must include both the base checkpoint and LCM-LoRA terms, plus applicable model-card restrictions. The style embeddings do not have independent upstream model IDs or licenses.
+
+### Status by component
+
+| Component | Source identification | Local file linkage | License metadata | Overall status |
+|---|---|---|---|---|
+| 6 style IDs | Manifest identifies 4 base model repositories | Exact local manifest file names, sizes, SHA-256 values recorded | OpenRAIL-M on model cards | Source family identified; exact upstream revisions not pinned |
+| 4 fused/quantized UNets | Base repo + LCM-LoRA transformation code | Manifest SHA-256 + 40 part Git blob IDs recorded | Combined base OpenRAIL-M + LCM-LoRA OpenRAIL++ | **Lineage probable; exact input revisions and binary recomputation unverified** |
+| LCM-LoRA | `latent-consistency/lcm-lora-sdv1-5` | Fused into each UNet; no standalone local LoRA file | OpenRAIL++ | Upstream revision inspected; exporter does not pin it |
+| T2I Canny adapter | `TencentARC/t2iadapter_canny_sd15v2` | Shared local ONNX hash recorded | Apache-2.0 | **Output filename mismatch; exact artifact lineage unverified** |
+| TAESD encoder/decoder | `madebyollin/taesd` | Both local ONNX hashes recorded | MIT | Export code exists; upstream revision unpinned |
+| Style/negative embeddings | Selected model text encoder + runtime prompt | Local hashes recorded | Inherit source model/encoder terms | Prompt config and exact source revisions unpinned |
+| NSFW ONNX | README says opennsfw2 + Yahoo Open-NSFW | Local hash recorded | MIT code / BSD-2 weights per README | **ONNX exporter and exact checkpoint linkage missing** |
+| 3D model | Yntec mirror + CivitAI ID reference | Local 3D engine and embedding hashes recorded | Mirror displays OpenRAIL-M | **Canonical creator and source artifact rights unresolved** |
+
+### Required release-gate remediation
+
+1. Commit a lockfile for each base model, LCM-LoRA, T2I-Adapter, and TAESD: immutable repository revision, exact files, upstream SHA-256, license URL/text, and download date.
+2. Preserve the runtime `CFG` JSON and full exporter report for each of the four UNet packs, including selected repository ID, exact revision, prompt strings, Python/PyTorch/Diffusers/Transformers/PEFT/ONNX/ONNX Runtime versions, quantization settings, and resulting SHA-256.
+3. Reconcile `hd_gen_adapter.onnx` with the current exporter output names; either record the actual rename/producer or regenerate it from a pinned source and update manifest in a separate reviewed change.
+4. Add the missing NSFW ONNX conversion script and source checkpoint hash; document Yahoo Open-NSFW BSD-2 notice separately from opennsfw2 MIT code.
+5. Obtain canonical creator/rights evidence for the 3D animation model; a mirror's model-card license tag alone is insufficient.
+6. Reassemble each ten-part UNet in a controlled verification job and recompute SHA-256 against manifest v4. This audit did not execute builds or model inference.
+7. Do not label the full generative pack "license verified" until the above evidence is attached.
+
