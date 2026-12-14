@@ -394,3 +394,87 @@ Manifest values above were read from the checked-in manifest and Git tree. The a
 6. Reassemble each ten-part UNet in a controlled verification job and recompute SHA-256 against manifest v4. This audit did not execute builds or model inference.
 7. Do not label the full generative pack "license verified" until the above evidence is attached.
 
+
+
+## 8. 재귀 전체 저장소·실행자산 분류 (2026-12-14)
+
+### 범위와 확인 방법
+
+Git tree의 `main` 스냅샷을 재귀 조회하고, HyperDrawing 관련 파일·모델 manifest·모델 생성 스크립트·앱 프로젝트 패키지·프로젝트 설계 문서를 교차 확인했다.
+
+- `hyper-models`: 79개 파일, 모델 바이너리와 manifest/README 전수 확인.
+- `hyper-app`: 424개 파일, HyperDrawing 코드·모델 manifest·포함 모델·타일 이미지·모델 생성 도구·프로젝트 패키지 확인.
+- `hyper-container`: 138개 파일, HyperDrawing 설계/상태 문서의 모델·이미지·라이선스 언급 확인.
+- 앱 내 `Resources/Raw/hd/models.json`과 `hyper-models/manifest.json`은 동일 Git blob SHA `af02e8fcdd647a9098b794ea1ded1fa313964b64`로 일치한다.
+- 이 작업은 소스/메타데이터/저장소 트리의 정적 감사다. 실제 ONNX 바이너리 재조립·해시 재계산·모델 추론은 수행하지 않았다.
+
+### 최종 분류 기준
+
+- **통과**: 배포 대상 파일에 적용되는 라이선스가 파일 단위 또는 모델 디렉터리 단위로 확인되고, 알려진 충돌이 없음. 배포 시 고지 의무는 별도 이행.
+- **조건부 통과**: 허용 라이선스는 확인되지만, 로컬 변환본과 업스트림 원본의 정확한 연결 또는 필수 고지/버전 고정이 빠짐.
+- **배포 보류**: 권리 근거가 없거나 라이선스 충돌, 원저작자/원본 계보 불명, 파생 이미지 출처 불명 등 현재 상태로는 배포 근거가 부족함.
+- **개발 전용**: 생성/시험 스크립트가 참조하지만 현재 manifest 및 앱 런타임 배포 자산에는 포함되지 않음. 프로덕션에 넣을 때 별도 심사 필요.
+
+### A. 프로덕션 모델 21종 + 공통 모델
+
+| 대상 | 수량 | 분류 | 판단 |
+|---|---:|---|---|
+| YuNet | 공통 1 | **조건부 통과** | OpenCV Zoo의 YuNet 모델 디렉터리 README가 디렉터리 내 모든 파일을 MIT로 명시하고 LICENSE가 존재한다. 다만 manifest는 `main` URL만 기록하고 immutable commit 및 upstream checksum을 기록하지 않았다. MIT 저작권/허가문 고지와 소스 revision 고정 필요. |
+| DCT-Net | 스타일 7 / ONNX 14개 | **배포 보류** | 공식 DCT-Net 프로젝트는 Apache-2.0이지만, 실제 변환 계보는 라이선스 파일이 없는 `ZTMIDGO/Anime`의 TFLite 자산으로 연결된다. 공식 프로젝트 라이선스만으로 제3자 변환본의 가중치 재배포 권리를 대신 입증할 수 없다. |
+| AnimeGANv2 | 스타일 3 / ONNX 3개 | **조건부 통과** | upstream 저장소 MIT LICENSE 및 체크포인트 후보가 확인된다. 다만 세 ONNX와 세 체크포인트의 매핑은 정황상 유력한 수준이며 변환 로그/텐서 일치 증명은 없다. 로컬 변환 계보 고정과 MIT 고지 필요. 학습 데이터 권리는 별도 미확인으로 표시하되, 데이터 권리 미확인을 곧바로 모델 라이선스 위반으로 단정하지 않는다. |
+| Fast Neural Style | 스타일 5 / ONNX 5개 | **배포 보류** | ONNX Model Zoo README의 BSD-3-Clause 표기와 저장소 최상위 LICENSE의 Apache-2.0 표기가 충돌한다. 각 모델의 스타일 이미지/견본 저작권도 별도 확인되지 않았다. 어느 라이선스가 실제 모델 파일에 적용되는지와 스타일 자산 권리가 정리되기 전에는 배포 보류. |
+| 생성형 기본/DreamShaper | 스타일 3 | **조건부 통과** | DreamShaper 8 모델 카드의 CreativeML OpenRAIL-M 및 LCM-LoRA의 OpenRAIL++ 조건을 함께 적용해야 한다. exporter가 immutable revision을 고정하지 않았고 라이선스 전문/모델 출처 고지가 배포 패키지에 없다. |
+| 생성형 웹툰/AAM AnyLora | 스타일 1 | **조건부 통과** | CreativeML OpenRAIL-M 모델 카드 확인. LCM-LoRA OpenRAIL++도 결합된다. source revision 미고정 및 재배포 고지 보완 전 조건부. |
+| 생성형 애니/Counterfeit | 스타일 1 | **조건부 통과** | CreativeML OpenRAIL-M 모델 카드 확인. LCM-LoRA OpenRAIL++도 결합된다. source revision 미고정 및 재배포 고지 보완 전 조건부. |
+| 생성형 3D/Yntec mirror | 스타일 1 | **배포 보류** | 미러 모델 카드의 OpenRAIL-M 표시만 확인된다. 원저작자, 원본 배포처, CivitAI 원본 ID와 미러 파일의 동일성 및 재배포 권한이 입증되지 않았다. |
+| T2I-Adapter Canny | 공통 1 | **조건부 통과** | upstream 모델 카드 Apache-2.0 확인. 그러나 exporter 산출 파일명(`hd_gen_adapter_canny*.onnx`)과 manifest 파일명(`hd_gen_adapter.onnx`)이 다르고 rename/producer 기록이 없다. |
+| TAESD | encoder/decoder 2 | **조건부 통과** | upstream MIT 확인, export 코드 존재. immutable revision·환경 버전·결과 해시 기록이 빠짐. |
+| NSFW classifier | ONNX 1 | **배포 보류** | README의 opennsfw2 MIT 코드와 Yahoo Open-NSFW BSD-2 가중치가 서로 다른 권리 주체다. 현재 저장소에는 ONNX 변환 스크립트, 원본 checkpoint revision/hash, 전처리 변환 기록이 없다. 두 라이선스 고지와 ONNX 생성 계보를 확보하기 전 보류. |
+| 스타일/negative embedding | 10개 | **상위 모델에 종속** | 별도 독립 라이선스로 분류하지 않는다. 각 임베딩을 생성한 해당 base checkpoint/text encoder의 라이선스·제한을 상속하는 파생 산출물로 취급한다. 현재 prompt/config 및 source revision 기록이 불완전하다. |
+
+### B. 앱에 포함된 이미지·샘플 자산
+
+| 대상 | 수량 | 분류 | 판단 |
+|---|---:|---|---|
+| `Resources/Raw/hd/tiles/*.jpg` | 24개 | **배포 보류** | 스타일 타일 23개와 원본 입력 `src_f.jpg`를 확인했다. 문서/생성 스크립트는 샘플 그림이 입력 사진에서 만들어졌음을 시사하지만, 해당 사진의 저작자·라이선스·상업적 앱 배포 허락을 입증하는 기록이 없다. 생성 결과물도 원본 사진의 파생물일 수 있으므로 원본 권리 확인 없이 자동 통과시키지 않는다. |
+| `tools/imggen/in/portrait.jpg` | 1개 | **저장소 배포 보류 / 앱 미포함** | 내부 시험 전용 README는 DCT-Net 저장소의 `input.png`를 축소한 파일이라고 명시한다. DCT-Net 코드 라이선스가 예시 인물 사진의 초상권/저작권까지 자동 허가하지 않는다. 앱 런타임에는 포함되지 않지만 공개 Git 저장소에 포함되어 있으므로 원본 이미지 권리 근거를 확보하거나 저장소에서 제거해야 한다. |
+| `glam.jpg`, `glamill.jpg` 등 구형 타일 | 2개 | **배포 보류** | 현행 manifest의 21개 모델 스타일에는 속하지 않는 잔존 샘플 이미지다. 출처/권리 문서가 확인되지 않았으므로 현행 UI에서 쓰지 않더라도 공개 저장소 배포 자산으로는 보류. |
+
+### C. 앱 런타임 및 패키지 의존성
+
+| 대상 | 확인 결과 | 분류 |
+|---|---|---|
+| `Microsoft.ML.OnnxRuntime 1.22.0` | HyperDrawing 조건부 PackageReference 확인. upstream LICENSE MIT. | **통과** — MIT 저작권/허가문 고지 필요. |
+| `Newtonsoft.Json 13.0.3` | 앱 공통 PackageReference 확인. upstream LICENSE MIT. | **통과** — MIT 저작권/허가문 고지 필요. |
+| .NET MAUI / Microsoft.Extensions 및 AndroidX 계열 | 프로젝트 파일에 직접/플랫폼 PackageReference 존재. | **조건부 통과** — 각 패키지별 라이선스 고지와 실제 restore graph 확인 필요. |
+| NuGet 전체 transitive dependency closure | 저장소 트리에서 `packages.lock.json` 또는 동등한 restore lock 산출물을 찾지 못함. | **미완료** — 직접 참조만으로 전이 의존성 전체를 확정할 수 없다. 배포 구성별 restore 결과와 SBOM 생성 필요. |
+| Third-party notices | hyper-models 루트에는 README/manifest/model 파일만 있고 통합 LICENSE/NOTICE 파일이 없다. hyper-app에도 HyperDrawing 전용 third-party notices가 확인되지 않는다. | **배포 전 필수 보완** — 각 모델/패키지의 실제 라이선스 전문, 저작권자, 출처, 변경/변환 사실을 한 곳에 모아야 한다. |
+
+### D. 개발·시험 도구에서만 참조되는 추가 모델
+
+다음은 현행 manifest에 포함된 프로덕션 배포 모델이 아니라, `tools/imggen/gen.py`, `gen_models.py`, `img2img.py`의 기본 후보/시험 코드에서 참조되는 항목이다. 따라서 현재 프로덕션 모델 수량에 합산하지 않는다. 다만 해당 스크립트를 실행해 결과물을 만들거나 이 모델을 배포 팩으로 승격할 경우 별도 라이선스·revision·데이터 계보 심사가 필요하다.
+
+- `segmind/SSD-1B`, `latent-consistency/lcm-lora-ssd-1b`
+- `Lykon/AnyLoRA`, `Lykon/NeverEnding-Dream`, `Lykon/AbsoluteReality`
+- `Meina/MeinaMix_V11`, `stablediffusionapi/toonyou`, `stablediffusionapi/rev-animated`
+- `SG161222/Realistic_Vision_V5.1_noVAE`, `nitrosocke/Ghibli-Diffusion`
+- `segmind/tiny-sd`, `nota-ai/bk-sdm-tiny-2m`, `ByteDance/Hyper-SD`
+- `gsdf/Counterfeit-V2.5`, `Lykon/dreamshaper-8`, `Yntec/3Danimation`
+
+이 후보 목록에 포함된다는 사실은 배포 허가나 라이선스 적합 판정이 아니다. 현재는 **개발 전용 / 프로덕션 사용 금지 상태**로 분류한다.
+
+### E. 구형 설계 문서의 모델 언급
+
+`hyper-container/HYPER-APP/HYPERDRAWING/DESIGN_PROCESS.md`에는 AnimeGANv3, informative-drawings, AdaIN, photo2cartoon, WarpGAN 등 초기 후보가 등장한다. 이는 설계 이력이며 현행 manifest의 21개 스타일 배포 목록과 일치하지 않는다. 해당 문서만으로 현행 앱에 이 모델들이 포함됐다고 판단하지 않는다. 단, 문서의 초기 라이선스 판단을 현재 배포물의 권리 증거로 재사용하지 않는다.
+
+### F. 전체 판정 요약
+
+| 분류 | 대상 |
+|---|---|
+| **통과** | ONNX Runtime 1.22.0, Newtonsoft.Json 13.0.3 (MIT 고지 조건 이행) |
+| **조건부 통과** | YuNet 1, AnimeGANv2 3, DreamShaper 기반 생성형 3, AAM 웹툰 1, Counterfeit 애니 1, T2I-Adapter 1, TAESD 2, MAUI/AndroidX 패키지 |
+| **배포 보류** | DCT-Net 7, Fast Neural Style 5, Yntec 3D 1, NSFW ONNX 1, 앱 타일/샘플 이미지 24, 내부 시험 portrait.jpg |
+| **개발 전용** | gen.py/gen_models.py/img2img.py에서 참조하는 미승격 후보 모델 |
+| **미완료** | NuGet 전이 의존성 전체, 모델 파트 재조립 후 SHA-256 재검증, 라이선스 전문/NOTICE 집계 |
+
+**결론:** 현재 상태를 “21개 스타일 모두 권리 확인 완료”라고 표시하면 안 된다. 명확한 배포 보류 대상은 DCT-Net 7종, Fast Neural Style 5종, 3D 생성형 1종, NSFW ONNX, 출처 미확인 이미지 자산이다. 나머지도 라이선스 고지와 revision/hash 고정이 끝나야 배포 가능 판정으로 승격한다. 이 분류를 기준으로 후속 조치는 미해결 항목을 반복 질문하는 대신, 보류 자산 제거/교체 또는 권리 증빙 추가로 일괄 처리한다.
