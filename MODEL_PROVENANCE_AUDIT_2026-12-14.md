@@ -21,6 +21,7 @@ Evidence:
 - The official [DCT-Net repository](https://github.com/menyifang/DCT-Net) contains an Apache-2.0 LICENSE and documents the release of the named pretrained styles.
 - The DCT-Net README says some training examples were collected from the internet and explicitly notes that collected cartoon exemplars could not be provided because of copyright issues.
 - The hyper-models README currently says the distributed DCT weights were converted from a public third-party conversion (`ZTMIDGO/Anime`), not downloaded from the official ModelScope distribution.
+- The GitHub repository metadata for [ZTMIDGO/Anime](https://github.com/ZTMIDGO/Anime) reports no detected license (`license: null`), and its inspected repository tree contains no `LICENSE` file. Its README describes the app as based on DCT-Net but does not itself grant a separate license for the bundled TFLite files.
 - The ModelScope DCT model card identifies its model package as Apache License 2.0 and describes training data that includes public datasets and internet-collected portrait images.
 
 Assessment:
