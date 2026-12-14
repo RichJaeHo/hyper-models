@@ -216,3 +216,33 @@ Required follow-up:
 2. Record the upstream checkpoint SHA-256, immutable source commit, PyTorch/ONNX exporter versions, opset, and conversion options.
 3. Recompute local ONNX SHA-256 from the actual checked-out files and compare it with manifest v4.
 4. Review checkpoint-specific redistribution terms and the provenance/rights of training datasets and any embedded samples.
+
+
+#### Fast Neural Style file-level model inventory
+
+The ONNX Model Zoo source was pinned to commit `c5cae0f1942c8d7727372c7b1f6b485aa39e4421` (tree `51235c13869283cc6fdd6e28647c42ce67a5e6ae`). The source ONNX files are Git LFS pointers in that tree. The pointer records provide the upstream content SHA-256 and exact byte size; Git blob IDs identify the small pointer files, not the ONNX binaries themselves.
+
+| HyperDrawing style / local ONNX | Local bytes | Local SHA-256 (manifest v4) | Local Git blob SHA-1 | Candidate upstream ONNX file | Upstream bytes | Upstream LFS SHA-256 | Upstream pointer Git blob SHA-1 | Mapping status |
+|---|---:|---|---|---|---:|---|---|---|
+| `candy` / `hd_fns_candy.onnx` | 3,378,552 | `390ac38a19e9b843fe0e87664efb60f141fb331e9d47d3b6c34cee4d31c3e7ba` | `b73067b8dbcc085b2c90651b927dedc89c00f2b7` | `candy-9.onnx` | 6,728,029 | `9d11a3529d1e547da6ae07201d93484dbab2ec0a3614535752c8f40f0fe2968a` | `af80f462a4c5cfb6aabc6bc63121445be6102c0b` | **Probable**; style name matches, but opset-9 selection and conversion input are not logged |
+| `mosaic` / `hd_fns_mosaic.onnx` | 3,378,552 | `c4015182db9703ceac67d60461f490ee5a0db23532bbc7a868ca5d7e2e0f94b5` | `9d62f2dc2ac21d0764e9b3cfdbe9e86ac3ad0857` | `mosaic-9.onnx` | 6,728,029 | `fa646dedade881243f8d5a2ceb7de2b93675b21fc24f7482894ac4851a9a0a47` | `63dd19601e1c98634af63fea129bda4240fd055a` | **Probable**; style name matches, but opset-9 selection and conversion input are not logged |
+| `udnie` / `hd_fns_udnie.onnx` | 3,378,552 | `a223983627d60dcaa2dbd05665319a8a2bfae7faa380b3c1e327d8f36a0c93ae` | `340419d8fc3b9627792c7647efd3664de85058a4` | `udnie-9.onnx` | 6,728,029 | `8656b6ce7dec8f22ee13c2d557d6b67bd6f550dde88d0f2e7c9972aeb765cc0d` | `fef28fd7c60ddcc5969363d3bdd26eacc9811932` | **Probable**; style name matches, but opset-9 selection and conversion input are not logged |
+| `pointilism` / `hd_fns_pointilism.onnx` | 3,378,552 | `df6772d5353c97024f6c7aed33feb0dfddcd3c68843770d26061da3ec0bbedb0` | `445b8d2f9fb25de11987d38cdabfadac415d4686` | `pointilism-9.onnx` | 6,728,029 | `5ee2b8d4d6bc60a777f54e0fe96a1b717360a004b79d56c67390d4a975b14d98` | `ce35a4f41ce6e98da80240ae605146b93574113b` | **Probable**; style name matches, but opset-9 selection and conversion input are not logged |
+| `rain` / `hd_fns_rain.onnx` | 3,378,552 | `aaf585fd2e8a0b8101cf6befa0ba7dde3ae5eaa371798dfcaeab62a78980acb6` | `e7374237f38729dfb681898772048e6e4f7c044e` | `rain-princess-9.onnx` | 6,728,029 | `4162912e6f75fedef6f810ae989b9e10d3d5d43308dab34b027c850cf255e152` | `e5ef63fb7919b1db0b55baf848c73369459bcf85` | **Probable**; style name matches, but opset-9 selection and conversion input are not logged |
+
+Evidence and limitations:
+- The pinned ONNX Model Zoo README lists the five matching style names in both opset 8 and opset 9 variants. Its current table links to the opset-9 files first, but the local manifest does not record an opset or exact source URL. Therefore the `*-9.onnx` rows above are candidates, not proven exact inputs.
+- Each upstream LFS pointer records a 6,728,029-byte ONNX binary and the source SHA-256 shown above. Each local ONNX file is 3,378,552 bytes (roughly half the source size), consistent with the hyper-models README's statement that weights are stored in fp16. This size relationship does not prove that a specific source binary was converted.
+- The ONNX Model Zoo `dependencies/conversion.ipynb` documents exporting PyTorch checkpoints to ONNX, but does not document the subsequent local fp16 transformation used for these HyperDrawing files. No local conversion script, exact source-opset record, exporter/tool version, or tensor-level comparison was obtained.
+- Source-to-local byte identity is not expected after fp16 conversion. Exact graph/weight equivalence and the precise ONNX source variant remain **unverified**.
+
+License and data-rights caveat:
+- The pinned model README contains SPDX `BSD-3-Clause` and ends with a BSD-3-Clause license declaration. However, the ONNX repository root `LICENSE` at the same revision is Apache-2.0, and the Hugging Face model-card metadata for the corresponding model pages has also shown Apache-2.0. This is a license-metadata discrepancy. Do not silently resolve it by assuming the root license or the model-card metadata overrides the model-directory SPDX declaration; obtain a maintainer clarification or an artifact-specific license statement before making a definitive redistribution claim.
+- The model README says the original fast-neural-style models were trained using COCO 2014 training images and points to `pytorch/examples/fast_neural_style` as the original implementation. The PyTorch example README documents the style images and downloadable saved models. Rights in the individual style exemplars and training data have not been independently cleared by this audit.
+- Keep the manifest's BSD-3-Clause declaration marked as **needs license-scope confirmation** until the conflicting declarations are reconciled. Do not describe redistribution rights for the five local ONNX files as fully verified.
+
+Required follow-up:
+1. Record the exact source ONNX opset (8 or 9) and the source LFS SHA-256 selected for each style.
+2. Preserve the actual fp16 conversion script, ONNX Runtime/ONNX tool versions, conversion flags, and a reproducible output hash.
+3. Resolve the BSD-3-Clause versus Apache-2.0 declaration conflict for the model artifacts in writing.
+4. Review the style exemplar and training dataset rights separately from the implementation/model repository license.
