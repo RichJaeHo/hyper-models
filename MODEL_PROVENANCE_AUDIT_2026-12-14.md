@@ -185,3 +185,34 @@ Do not mark a weight as `verified` merely because its source-code repository has
 - Counterfeit V2.5: https://huggingface.co/gsdf/Counterfeit-V2.5
 - TAESD: https://github.com/madebyollin/taesd
 - OpenCV Zoo YuNet: https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet
+
+
+#### AnimeGANv2 file-level checkpoint inventory (upstream snapshot)
+
+The upstream repository was pinned to commit `25d7b017267208dfaf34026aa3425e518372aa2f` (tree `b7eaaf836086243b220c17ae5cd9ed29063fe4e1`). At that snapshot, `hubconf.py` maps the public pretrained names to these checkpoint paths. The upstream Git blob IDs below are Git object SHA-1 identifiers, not SHA-256 file digests.
+
+| HyperDrawing style / local ONNX | Local bytes | Local SHA-256 (manifest v4) | Local Git blob SHA-1 | Candidate upstream checkpoint | Upstream bytes | Upstream Git blob SHA-1 | Mapping status |
+|---|---:|---|---|---|---:|---|---|
+| `facepaint` / `hd_facepaint.onnx` | 4,329,476 | `df2098905538dd449f96a648ad3023a4893c5efe02b0a62112330cc950c2fde6` | `5984ca05cb932f9e68829e182716ae786d487620` | `weights/face_paint_512_v2.pt` | 8,601,086 | `d75102f8f201ddaf8dbe6b913b1a97585b55f838` | **Probable only**; inferred from the unversioned style name and the repository's v2/default convention |
+| `facepaint_v1` / `hd_facepaint_v1.onnx` | 4,329,476 | `c961039c0fee20cb7413f50fbcf2822fb6fb192875958f2820ed7a0d1c6d0685` | `43a1160f471689a1550bcc6c72074a704019a304` | `weights/face_paint_512_v1.pt` | 8,603,556 | `19c1a1da4d9580186109a2b055d91044e5127de6` | **Probable only**; filename suffix aligns, but no export log ties it to this checkpoint |
+| `celeba` / `hd_celeba.onnx` | 4,329,476 | `e82a3d9b971e5b796756ec1c5a4bc51bfcfd2c5edcbdb71b25f2c40ce038dce3` | `717823eeaeadec0178ae600eff97c6427833123f` | `weights/celeba_distill.pt` | 8,603,556 | `3b7ea61b02254980831cc3bc77af30666dbc999c` | **Probable only**; name aligns with the documented CelebA-distilled model, but no export log ties it to this checkpoint |
+
+The source README documents the pretrained identifiers `celeba_distill`, `face_paint_512_v1`, and `face_paint_512_v2`. Its `hubconf.py` maps those identifiers to `weights/<identifier>.pt`. The same README describes the Webtoon Face checkpoint as distilled from a webtoon-face model using CelebA-HQ images, and describes Face Portrait v1/v2 as trained on 512×512 face images. These descriptions support candidate identification, not proof of the local conversion input.
+
+Size comparison:
+- Each local ONNX file is 4,329,476 bytes.
+- The v1 and CelebA source checkpoints are 8,603,556 bytes; the v2 checkpoint is 8,601,086 bytes.
+- The local size is approximately half the checkpoint size, consistent with the hyper-models README's stated fp16 storage, but size alone does not prove which checkpoint was converted or that the model tensors are equivalent.
+- The upstream checkpoint Git blob IDs and local ONNX Git blob IDs are recorded above. They are not directly comparable content hashes because they identify different formats and transformations.
+- No upstream checkpoint SHA-256, local conversion log, exporter script/version, ONNX graph inspection, or tensor-level comparison was obtained in this audit. Exact checkpoint-to-ONNX lineage therefore remains **unverified**.
+
+License and training-data caveats:
+- The pinned upstream repository contains an MIT LICENSE. This establishes the repository's stated software license, but this audit does not treat that alone as a definitive checkpoint-specific redistribution grant.
+- The upstream README says the Webtoon Face checkpoint was distilled from a webtoon-face model and used CelebA-HQ images. The face-portrait checkpoints are described as trained on face images. Dataset and image rights are not independently established here.
+- Keep the manifest's current MIT label as repository-level metadata pending checkpoint-specific confirmation; do not upgrade the local weight redistribution status to verified.
+
+Required follow-up:
+1. Locate the original export command or reproducible conversion script and identify the exact checkpoint path for each ONNX file.
+2. Record the upstream checkpoint SHA-256, immutable source commit, PyTorch/ONNX exporter versions, opset, and conversion options.
+3. Recompute local ONNX SHA-256 from the actual checked-out files and compare it with manifest v4.
+4. Review checkpoint-specific redistribution terms and the provenance/rights of training datasets and any embedded samples.
