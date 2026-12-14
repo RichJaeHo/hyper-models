@@ -36,6 +36,45 @@ Required evidence:
 3. Confirm that the source checkpoint's license covers redistribution and conversion of weights, not only the source code.
 4. Record any dataset/style-image restrictions separately.
 
+#### DCT-Net file-level mapping (source repository snapshot)
+
+A source-code review of `ZTMIDGO/Anime` confirms the style index mapping:
+- `MainFragment.java` maps radio selections to indices 0 through 6 in the order 3D, anime, artstyle, design, handdrawn, illustration, sketch.
+- `PathManager.java` maps those indices to asset folders `style/01` through `style/07`.
+- `PathManager.getStyleConfig(..., isHeader=false)` loads `model.tflite`; with `isHeader=true`, it loads `model_header.tflite`.
+- The source repository snapshot is commit/tree `0c7d0ef690e4831b44e039a27d85727716bba3bf` (2023-11-18).
+
+The following table links the code-confirmed source asset path to the corresponding HyperDrawing manifest entry. GitHub blob IDs are Git object SHA-1 identifiers, **not** SHA-256 file digests. Local SHA-256 values below are copied from manifest v4; local Git blob IDs identify the currently stored objects.
+
+| Source folder / style | Source asset | Source bytes | Source Git blob SHA-1 | Local ONNX file | Local bytes | Local SHA-256 (manifest) | Local Git blob SHA-1 |
+|---|---|---:|---|---|---:|---|---|
+| 01 / 3d | `model.tflite` | 3,992,632 | `231e61503d7d4846ec5dca3a7facaf7fe3f55b94` | `hd_dct_3d_bg.onnx` | 3,992,777 | `9e87a629635151155ea8a5fa5a4aaca4c41cac225562477f33ef8a9ed24fbfdb` | `ad8844e017cb5d05d41fc1779cc13e377b70e3d4` |
+| 01 / 3d | `model_header.tflite` | 3,121,720 | `d7a59644b3cec4d646f472eff001fa9c28b3e144` | `hd_dct_3d_h.onnx` | 3,121,872 | `ea3a43ae2573dad8689a136864f731cecc8e42c763ba5afd1691a069d4fd18f8` | `69ccf87fff4e032a3a7f58213c1f5cc9d5e56c5f` |
+| 02 / anime | `model.tflite` | 3,992,632 | `98a4a69f94fef0ca2d607daa87dc773873a8c59a` | `hd_dct_anime_bg.onnx` | 3,992,777 | `45b160cf181f7387a74be0a76db2260de34e4b80e3b449a7e1776571e219edc4` | `297553ca864fffa249eb3b5580dbbb0be7a3e77c` |
+| 02 / anime | `model_header.tflite` | 3,121,720 | `65fcbadd00cbd85a7fa4c8b1d1caf84f3ef57634` | `hd_dct_anime_h.onnx` | 3,121,872 | `d86f85ddc95cc296161eb6cc36421a4b21d97ba57ff3461c86e29864a4bcf8a7` | `179bc8e431b423f649f5ec78b03d371136e433ee` |
+| 03 / artstyle | `model.tflite` | 3,992,632 | `e06153f8940ea08620fa1e49a9e1db08031592ec` | `hd_dct_artstyle_bg.onnx` | 3,992,777 | `3a7381dec91c4c16d8805c35f2a510354571dcbb7d6a120c4ccac011ae5f9892` | `7f41e82178ea0b789f17a19d141a5700326d85ca` |
+| 03 / artstyle | `model_header.tflite` | 3,121,720 | `8f59494bb0f207e4f4289a45fa658d6df3e52db7` | `hd_dct_artstyle_h.onnx` | 3,121,872 | `4cf7815ce676e454f149cb5342507d1c41ca12cd3353debdbd910da69fe5de0c` | `a7a8f1720e01a781e90ae6bc90ee4624adf8e824` |
+| 04 / design | `model.tflite` | 3,992,632 | `c58a65787ebc2ca7e104592122bbb309f2dd9d32` | `hd_dct_design_bg.onnx` | 3,992,777 | `c55b3f18690aa7e0f62100ce5c360be7dda4cb5ad5220b3635fc8135bb431904` | `ca6a0489349ccc0bd0d197fac5141717778dfb5f` |
+| 04 / design | `model_header.tflite` | 3,121,720 | `a87ab97bf7efae1dfe160588c31448a7d2751627` | `hd_dct_design_h.onnx` | 3,121,872 | `f8c599d871703adf9b84b12e5cc4e7bc6431a19add5fecb8382e335e979cb7d9` | `ee3bae147f8c2d0e89b32ea02d919dff35a9acfd` |
+| 05 / handdrawn | `model.tflite` | 3,992,632 | `4847e7e4e6ba43f19ca96d39f8c6093c69f05af6` | `hd_dct_handdrawn_bg.onnx` | 3,992,777 | `ed7e0000eb186d8f4c0a876fe04c71a1ee160826cc527b977a0c8272ffa22e19` | `f0713b13f1bc501ccbedfb0059677c9fdea4fd98` |
+| 05 / handdrawn | `model_header.tflite` | 3,121,720 | `44161b2079fe30691fb4eada828f5ce85fb7d08a` | `hd_dct_handdrawn_h.onnx` | 3,121,872 | `678f5a0f64daa6e8e8a625ade31da84a97dc7c744e649f900d6d57b3bcc01d76` | `6b8133bea03ca8973fb45c83476e652241fe094b` |
+| 06 / illustration | `model.tflite` | 3,992,632 | `542b9683f990721ace1b46201ca8aaf38413f073` | `hd_dct_illustration_bg.onnx` | 3,992,777 | `a10865dff929bbd24e091a8fe8d502326546a7af0c6037c709c86ad984f714e4` | `eae40b641b255b379205284f011c4d8a89a097b9` |
+| 06 / illustration | `model_header.tflite` | 3,121,720 | `a867e94f43d87b5ecf8cdeea126792bc938ab604` | `hd_dct_illustration_h.onnx` | 3,121,872 | `b4c4f279675b73595f14bf33e37a22530e0f6389d6205ef09e5c923eb8103049` | `96773638f3697408e42290a164a3a1a95a474c24` |
+| 07 / sketch | `model.tflite` | 3,992,632 | `b3842f55be9b0814874b564635dbaac7e620d958` | `hd_dct_sketch_bg.onnx` | 3,992,777 | `30af9ad4e1d10f90c94578093a765d3b8d6726e4955eaf6da5231aaa166a387e` | `995558b2e2145fd2e6193ee38312f1a1b1f9fa11` |
+| 07 / sketch | `model_header.tflite` | 3,121,720 | `313f57ff209e83e5614932b10106866524d40d93` | `hd_dct_sketch_h.onnx` | 3,121,872 | `48c156d08adaddb8dea0654083dfa7f42828ac0393256ec63eff090fc3674797` | `d4a30527a00168e1da9b76077aaf3150684ca455` |
+
+Size comparison:
+- All seven source `model.tflite` files are 3,992,632 bytes; each corresponding local `*_bg.onnx` is 3,992,777 bytes (**+145 bytes**).
+- All seven source `model_header.tflite` files are 3,121,720 bytes; each corresponding local `*_h.onnx` is 3,121,872 bytes (**+152 bytes**).
+- This repeated size relationship plus the exact style-index mapping is strong corroboration of the documented conversion lineage, but **size equality is not content identity**.
+- GitHub's repository connector exposed source binary Git blob IDs and sizes, but not binary bytes suitable for a SHA-256 comparison in this audit. Therefore, source-file SHA-256 values and direct tensor/weight equivalence remain **unverified**.
+- Do not relabel the local ONNX weights as byte-identical to the TFLite source. The ONNX files are transformed artifacts, and their conversion script/tool version is not yet tied to an immutable source revision in this record.
+
+Source code references:
+- [ZTMIDGO/Anime MainFragment.java](https://github.com/ZTMIDGO/Anime/blob/0c7d0ef690e4831b44e039a27d85727716bba3bf/app/src/main/java/com/demo/amime/ui/MainFragment.java)
+- [ZTMIDGO/Anime PathManager.java](https://github.com/ZTMIDGO/Anime/blob/0c7d0ef690e4831b44e039a27d85727716bba3bf/app/src/main/java/com/demo/amime/manager/PathManager.java)
+- [ZTMIDGO/Anime source tree](https://github.com/ZTMIDGO/Anime/tree/0c7d0ef690e4831b44e039a27d85727716bba3bf/app/src/main/assets/style)
+
 ### 2. AnimeGANv2 — 3 styles
 
 Styles: `facepaint`, `facepaint_v1`, `celeba`.
