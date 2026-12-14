@@ -1,9 +1,16 @@
 # hyper-models
 
-하이퍼드로잉(사진 → 그림) 앱이 내려받아 쓰는 AI 모델 파일. 앱은 `manifest.json` 의 목록(파일·크기·SHA-256)대로 받고, 받은 뒤 SHA-256 을 확인한다.
+하이퍼드로잉(사진 → 그림) 앱이 내려받아 쓰는 AI 모델 파일 저장소입니다. 앱은 `manifest.json`의 파일 목록·크기·SHA-256을 기준으로 다운로드하고, 수신 후 해시를 검증합니다.
 
-- 받는 주소: `https://github.com/RichJaeHo/hyper-models/raw/main/models/<파일 이름>`
-- 모든 모델은 ONNX(ONNX Runtime CPU 로 실행). 큰 가중치는 fp16 으로 저장하고 Cast 로 fp32 로 바꿔 쓴다(파일 크기 절반, 결과 동일).
+- 다운로드 경로: `https://github.com/RichJaeHo/hyper-models/raw/main/models/<파일 이름>`
+- 스타일 변환 모델은 ONNX 형식이며, 생성형 팩은 ONNX 모델·임베딩 바이너리(`.bin`)·분할 파일(`.partNN`)을 함께 사용합니다.
+- 큰 가중치는 fp16 또는 모델별 양자화 형식으로 저장합니다. 각 모델의 입력·출력 계약과 변환 과정은 아래 출처·변환 항목을 따릅니다.
+
+## 저장소 구조
+- `manifest.json`: 앱 다운로드 목록, 파일 크기 및 SHA-256 메타데이터
+- `models/`: 스타일 변환 및 생성형 팩의 모델·임베딩 파일
+
+이 저장소는 모델 파일 배포 전용이며 현재 GitHub Actions 워크플로는 없습니다. 모델 목록·파일을 바꿀 때는 앱의 manifest 처리 코드와 SHA-256 검증 흐름을 함께 확인해야 합니다.
 
 ## 스타일 모델
 | id | 이름 | 원본 모델 | 라이선스 | 크기 | 파일 |
