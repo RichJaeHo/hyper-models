@@ -398,7 +398,7 @@
    ],
    "size": 962864333,
    "min_ram_mb": 7500,
-   "license": "CreativeML OpenRAIL-M (모델) · Apache-2.0 (T2I-Adapter) · MIT (TAESD, opennsfw2)",
+   "license": "CreativeML OpenRAIL-M (기반 모델) · OpenRAIL++ (LCM-LoRA) · Apache-2.0 (T2I-Adapter) · MIT (TAESD, opennsfw2)",
    "source": "https://huggingface.co/Lykon/AAM_AnyLora_AnimeMix · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://huggingface.co/TencentARC/t2iadapter_canny_sd15v2 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2",
    "model": "AAM AnyLora AnimeMix (Lykon) + LCM-LoRA (int8) + T2I-Adapter canny"
   },
@@ -498,7 +498,7 @@
    ],
    "size": 962864334,
    "min_ram_mb": 7500,
-   "license": "CreativeML OpenRAIL-M (모델) · Apache-2.0 (T2I-Adapter) · MIT (TAESD, opennsfw2)",
+   "license": "CreativeML OpenRAIL-M (기반 모델) · OpenRAIL++ (LCM-LoRA) · Apache-2.0 (T2I-Adapter) · MIT (TAESD, opennsfw2)",
    "source": "https://huggingface.co/Lykon/dreamshaper-8 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2 · https://huggingface.co/TencentARC/t2iadapter_canny_sd15v2",
    "model": "DreamShaper 8 + LCM-LoRA (int8) + T2I-Adapter canny"
   },
@@ -598,7 +598,7 @@
    ],
    "size": 962864332,
    "min_ram_mb": 7500,
-   "license": "CreativeML OpenRAIL-M (모델) · Apache-2.0 (T2I-Adapter) · MIT (TAESD, opennsfw2)",
+   "license": "CreativeML OpenRAIL-M (기반 모델) · OpenRAIL++ (LCM-LoRA) · Apache-2.0 (T2I-Adapter) · MIT (TAESD, opennsfw2)",
    "source": "https://huggingface.co/gsdf/Counterfeit-V2.5 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://huggingface.co/TencentARC/t2iadapter_canny_sd15v2 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2",
    "model": "Counterfeit V2.5 (gsdf) + LCM-LoRA (int8) + T2I-Adapter canny"
   },
@@ -698,7 +698,7 @@
    ],
    "size": 962864334,
    "min_ram_mb": 7500,
-   "license": "CreativeML OpenRAIL-M (모델) · Apache-2.0 (T2I-Adapter) · MIT (TAESD, opennsfw2)",
+   "license": "CreativeML OpenRAIL-M (기반 모델) · OpenRAIL++ (LCM-LoRA) · Apache-2.0 (T2I-Adapter) · MIT (TAESD, opennsfw2)",
    "source": "https://huggingface.co/Lykon/dreamshaper-8 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2 · https://huggingface.co/TencentARC/t2iadapter_canny_sd15v2",
    "model": "DreamShaper 8 + LCM-LoRA (int8) + T2I-Adapter canny"
   },
@@ -798,7 +798,7 @@
    ],
    "size": 962864334,
    "min_ram_mb": 7500,
-   "license": "CreativeML OpenRAIL-M (모델) · Apache-2.0 (T2I-Adapter) · MIT (TAESD, opennsfw2)",
+   "license": "CreativeML OpenRAIL-M (기반 모델) · OpenRAIL++ (LCM-LoRA) · Apache-2.0 (T2I-Adapter) · MIT (TAESD, opennsfw2)",
    "source": "https://huggingface.co/Lykon/dreamshaper-8 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2 · https://huggingface.co/TencentARC/t2iadapter_canny_sd15v2",
    "model": "DreamShaper 8 + LCM-LoRA (int8) + T2I-Adapter canny"
   },
@@ -898,9 +898,9 @@
    ],
    "size": 962864331,
    "min_ram_mb": 7500,
-   "license": "CreativeML OpenRAIL-M (모델) · Apache-2.0 (T2I-Adapter) · MIT (TAESD, opennsfw2)",
+   "license": "CreativeML OpenRAIL-M (기반 모델) · OpenRAIL++ (LCM-LoRA) · Apache-2.0 (T2I-Adapter) · MIT (TAESD, opennsfw2)",
    "source": "https://huggingface.co/Yntec/3Danimation · https://civitai.com/models/118086 · https://huggingface.co/latent-consistency/lcm-lora-sdv1-5 · https://huggingface.co/TencentARC/t2iadapter_canny_sd15v2 · https://github.com/madebyollin/taesd · https://github.com/bhky/opennsfw2",
-   "model": "3D Animation Diffusion (Lykon) + LCM-LoRA (int8) + T2I-Adapter canny"
+   "model": "3D Animation Diffusion (원본 모델: Lykon, HF 미러: Yntec) + LCM-LoRA (int8) + T2I-Adapter canny"
   }
  ]
 }
